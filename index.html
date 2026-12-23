@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lila Craft • Handcrafted Crochet &amp; Amigurumi</title>
+    <title id="metaTitle">Lila Craft • Handcrafted Crochet &amp; Amigurumi</title>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -26,7 +26,7 @@
         }
 
         body {
-            background-color: var(--linen-cream);
+            background-color: var(--parchment-lilac);
             color: var(--midnight-orchid);
             font-family: 'Lora', Georgia, serif;
             line-height: 1.65;
@@ -34,10 +34,14 @@
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+            /* Vintage Damask & Floral Wallpaper Pattern */
             background-image:
-                radial-gradient(rgba(186, 160, 200, 0.24) 1px, transparent 1px),
-                linear-gradient(180deg, rgba(246, 241, 248, 0.7) 0%, rgba(252, 249, 253, 0.95) 100%);
-            background-size: 28px 28px, 100% 100%;
+                radial-gradient(circle at 50% 50%, rgba(252, 249, 253, 0.88) 0%, rgba(246, 241, 248, 0.72) 55%, rgba(218, 212, 223, 0.45) 100%),
+                radial-gradient(circle at 20px 20px, rgba(136, 112, 142, 0.16) 2px, transparent 2.5px),
+                radial-gradient(circle at 60px 60px, rgba(186, 160, 200, 0.22) 3px, transparent 3.5px),
+                repeating-linear-gradient(45deg, rgba(215, 197, 214, 0.14) 0px, rgba(215, 197, 214, 0.14) 2px, transparent 2px, transparent 16px),
+                repeating-linear-gradient(-45deg, rgba(186, 160, 200, 0.12) 0px, rgba(186, 160, 200, 0.12) 2px, transparent 2px, transparent 16px);
+            background-size: 100% 100%, 80px 80px, 80px 80px, 32px 32px, 32px 32px;
         }
 
         h1, h2, h3, h4, .classic-title {
@@ -46,13 +50,54 @@
             letter-spacing: 0.02em;
         }
 
-        /* Editorial Vintage Header */
+        /* Editorial Vintage Header with Sparkling Flowers */
         header {
-            background: linear-gradient(180deg, var(--parchment-lilac) 0%, var(--plum-blossom) 100%);
+            background: linear-gradient(180deg, rgba(246, 241, 248, 0.96) 0%, rgba(215, 197, 214, 0.95) 100%);
             border-bottom: 1px solid var(--iris-mist);
-            box-shadow: inset 0 -4px 0 rgba(252, 249, 253, 0.65);
-            padding: 34px 18px 28px;
+            box-shadow: inset 0 -4px 0 rgba(252, 249, 253, 0.7);
+            padding: 36px 18px 28px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sparkle-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bloom-sparkle {
+            position: absolute;
+            color: var(--midnight-orchid);
+            opacity: 0.45;
+            user-select: none;
+            animation: flowerSparkle var(--dur, 4.5s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            font-size: var(--size, 1.1rem);
+        }
+
+        .bloom-sparkle.blossom {
+            color: var(--dusky-lilac);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+        }
+
+        @keyframes flowerSparkle {
+            0%, 100% {
+                opacity: 0.25;
+                transform: translateY(0px) rotate(0deg) scale(0.9);
+            }
+            50% {
+                opacity: 0.9;
+                transform: translateY(-6px) rotate(18deg) scale(1.15);
+            }
         }
 
         .eyebrow {
@@ -201,14 +246,81 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Homey Framed Cards */
+        /* Homey Framed Cards with Vintage Ribbon Ornament */
         .card {
-            background-color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.96);
             border: 1px solid var(--plum-blossom);
             border-radius: 14px;
-            padding: 26px;
-            margin-bottom: 26px;
-            box-shadow: 0 8px 24px rgba(49, 42, 68, 0.05);
+            padding: 28px 24px 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 24px rgba(49, 42, 68, 0.06);
+            position: relative;
+        }
+
+        .ribbon-bow {
+            position: absolute;
+            top: -11px;
+            right: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .ribbon-bow.small {
+            top: -9px;
+            right: 14px;
+            transform: scale(0.82);
+            transform-origin: top right;
+        }
+
+        .ribbon-knot-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .ribbon-loop {
+            width: 15px;
+            height: 11px;
+            border: 1.5px solid var(--midnight-orchid);
+            background: linear-gradient(135deg, var(--iris-mist), var(--plum-blossom));
+            border-radius: 50% 20% 20% 50%;
+        }
+
+        .ribbon-loop.right {
+            border-radius: 20% 50% 50% 20%;
+            background: linear-gradient(135deg, var(--plum-blossom), var(--iris-mist));
+        }
+
+        .ribbon-center {
+            width: 7px;
+            height: 9px;
+            background-color: var(--dusky-lilac);
+            border: 1.5px solid var(--midnight-orchid);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .ribbon-tails {
+            display: flex;
+            gap: 2px;
+            margin-top: -1px;
+        }
+
+        .ribbon-tail {
+            width: 6px;
+            height: 12px;
+            background-color: var(--plum-blossom);
+            border-left: 1.5px solid var(--midnight-orchid);
+            border-right: 1.5px solid var(--midnight-orchid);
+            border-bottom: 1.5px solid var(--midnight-orchid);
+            transform: rotate(10deg);
+            transform-origin: top center;
+        }
+
+        .ribbon-tail.right {
+            transform: rotate(-10deg);
         }
 
         .framed-inset {
@@ -263,7 +375,7 @@
         .samples-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-            gap: 20px;
+            gap: 22px;
         }
 
         .sample-card {
@@ -276,6 +388,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
         }
 
         .sample-card:hover {
@@ -292,28 +405,40 @@
             justify-content: center;
             font-family: 'Cormorant Garamond', Georgia, serif;
             font-style: italic;
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             color: var(--midnight-orchid);
             margin-bottom: 12px;
             border: 1px dashed var(--iris-mist);
             position: relative;
             padding: 12px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .sample-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
         }
 
         .sample-label {
             position: absolute;
             top: 8px;
             left: 8px;
-            background: rgba(252, 249, 253, 0.9);
+            background: rgba(252, 249, 253, 0.92);
             color: var(--ink-muted);
             border: 1px solid var(--plum-blossom);
             font-family: 'Lora', Georgia, serif;
             font-style: normal;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             padding: 2px 8px;
             border-radius: 4px;
+            z-index: 2;
         }
 
         .sample-name {
@@ -533,7 +658,7 @@
 
         /* Footer */
         footer {
-            background-color: var(--parchment-lilac);
+            background-color: rgba(246, 241, 248, 0.95);
             border-top: 1px solid var(--plum-blossom);
             padding: 20px 16px;
             text-align: center;
@@ -543,32 +668,160 @@
             color: var(--ink-muted);
             margin-top: auto;
         }
+
+        .admin-secret {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Hidden Admin Panel Modal */
+        .admin-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(49, 42, 68, 0.62);
+            backdrop-filter: blur(3px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .admin-backdrop.open {
+            display: flex;
+        }
+
+        .admin-panel {
+            background: var(--linen-cream);
+            border: 2px solid var(--midnight-orchid);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 760px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+            box-shadow: 0 18px 40px rgba(49, 42, 68, 0.28);
+        }
+
+        .admin-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--iris-mist);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .admin-top h2 {
+            font-size: 1.75rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: 1px solid var(--dusky-lilac);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-family: 'Lora', Georgia, serif;
+            color: var(--midnight-orchid);
+            cursor: pointer;
+        }
+
+        .admin-group {
+            background: #fff;
+            border: 1px solid var(--plum-blossom);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .admin-group h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: var(--midnight-orchid);
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .admin-sample-box {
+            border: 1px dashed var(--iris-mist);
+            border-radius: 8px;
+            padding: 12px;
+            background: var(--parchment-lilac);
+            margin-bottom: 12px;
+        }
+
+        .admin-sample-box h4 {
+            font-size: 1.18rem;
+            margin-bottom: 8px;
+        }
+
+        .file-mini {
+            font-size: 0.78rem;
+            margin-top: 4px;
+        }
+
+        .admin-footer-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .reset-btn {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: var(--silver-wisteria);
+            color: var(--midnight-orchid);
+            border: 1px solid var(--dusky-lilac);
+            border-radius: 8px;
+            padding: 11px 20px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="eyebrow">Small-Batch Yarn &amp; Needle Work</div>
-        <h1>Lila Craft</h1>
-        <p class="tagline">Handcrafted crochet pieces and heirloom-style amigurumi made slowly at home in soft botanical hues.</p>
-
-        <div class="top-links">
-            <a id="waTopLink" href="https://wa.me/6281234567890" target="_blank" class="pill-link wa">WhatsApp</a>
-            <a href="https://instagram.com/lilacraft.studio" target="_blank" class="pill-link">Instagram</a>
-            <a href="https://tiktok.com/@lilacraft.studio" target="_blank" class="pill-link">TikTok</a>
-            <a href="https://pinterest.com/lilacraftstudio" target="_blank" class="pill-link">Pinterest</a>
+        <div class="sparkle-layer" aria-hidden="true">
+            <span class="bloom-sparkle" style="top: 14%; left: 8%; --size: 1.15rem; --dur: 4.2s; --delay: 0s;">✦</span>
+            <span class="bloom-sparkle blossom" style="top: 22%; left: 18%; --size: 1.35rem; --dur: 5.1s; --delay: 0.8s;">❀</span>
+            <span class="bloom-sparkle" style="top: 58%; left: 12%; --size: 0.95rem; --dur: 3.9s; --delay: 1.4s;">✧</span>
+            <span class="bloom-sparkle blossom" style="top: 18%; right: 16%; --size: 1.3rem; --dur: 4.8s; --delay: 0.4s;">✿</span>
+            <span class="bloom-sparkle" style="top: 32%; right: 8%; --size: 1.2rem; --dur: 4.4s; --delay: 1.2s;">✦</span>
+            <span class="bloom-sparkle blossom" style="top: 64%; right: 14%; --size: 1.25rem; --dur: 5.3s; --delay: 1.9s;">❀</span>
+            <span class="bloom-sparkle" style="top: 12%; left: 48%; --size: 0.9rem; --dur: 3.7s; --delay: 0.6s;">✧</span>
         </div>
 
-        <nav aria-label="Main pages">
-            <button class="nav-btn active" data-page="home" onclick="openPage('home', this)">Home</button>
-            <button class="nav-btn" data-page="terms" onclick="openPage('terms', this)">Terms &amp; Conditions</button>
-            <button class="nav-btn" data-page="order" onclick="openPage('order', this)">Order Page</button>
-        </nav>
+        <div class="header-content">
+            <div class="eyebrow" id="headerEyebrow">Small-Batch Yarn &amp; Needle Work</div>
+            <h1 id="headerTitle">Lila Craft</h1>
+            <p class="tagline" id="headerTagline">Handcrafted crochet pieces and heirloom-style amigurumi made slowly at home in soft botanical hues.</p>
+
+            <div class="top-links">
+                <a id="waTopLink" href="#" target="_blank" class="pill-link wa">WhatsApp</a>
+                <a id="igTopLink" href="#" target="_blank" class="pill-link">Instagram</a>
+                <a id="ttTopLink" href="#" target="_blank" class="pill-link">TikTok</a>
+                <a id="piTopLink" href="#" target="_blank" class="pill-link">Pinterest</a>
+            </div>
+
+            <nav aria-label="Main pages">
+                <button class="nav-btn active" data-page="home" onclick="openPage('home', this)">Home</button>
+                <button class="nav-btn" data-page="terms" onclick="openPage('terms', this)">Terms &amp; Conditions</button>
+                <button class="nav-btn" data-page="order" onclick="openPage('order', this)">Order Page</button>
+            </nav>
+        </div>
     </header>
 
     <div class="divider">
         <div class="divider-line"></div>
-        <span>Lila Craft &bull; Stitch &amp; Hearth</span>
+        <span id="dividerLabel">Lila Craft &bull; Stitch &amp; Hearth</span>
         <div class="divider-line"></div>
     </div>
 
@@ -576,78 +829,42 @@
         <!-- HOME PAGE -->
         <section id="home" class="page active">
             <div class="card welcome-box">
+                <div class="ribbon-bow" aria-hidden="true">
+                    <div class="ribbon-knot-row">
+                        <span class="ribbon-loop"></span>
+                        <span class="ribbon-center"></span>
+                        <span class="ribbon-loop right"></span>
+                    </div>
+                    <div class="ribbon-tails">
+                        <span class="ribbon-tail"></span>
+                        <span class="ribbon-tail right"></span>
+                    </div>
+                </div>
+
                 <div class="framed-inset">
-                    <h2>Welcome to the Worktable</h2>
-                    <p>Every piece begins with quiet mornings, textured yarn, and unhurried stitches. Explore sample amigurumi and home crochet works below, then visit the Order Page to request a custom piece.</p>
-                    <span class="atelier-note">Custom commissions accepted in limited monthly batches</span>
+                    <h2 id="welcomeHeading">Welcome to the Worktable</h2>
+                    <p id="welcomeText">Every piece begins with quiet mornings, textured yarn, and unhurried stitches. Explore sample amigurumi and home crochet works below, then visit the Order Page to request a custom piece.</p>
+                    <span class="atelier-note" id="atelierNote">Custom commissions accepted in limited monthly batches</span>
                 </div>
             </div>
 
             <div class="card">
-                <h3 class="section-heading">Sample Amigurumi &amp; Crochet</h3>
-                <p class="section-sub">Representative pieces illustrating stitch texture, proportion, and palette</p>
-
-                <div class="samples-grid">
-                    <article class="sample-card">
-                        <div class="sample-visual" style="background-color: var(--parchment-lilac);">
-                            <span class="sample-label">Amigurumi</span>
-                            <span>Long-Ear Hare</span>
-                        </div>
-                        <div class="sample-name">Wisteria Lop Hare</div>
-                        <p class="sample-desc">Soft cotton-blend hare with gentle ear drape and stitched details.</p>
-                        <div class="sample-price">From $18</div>
-                    </article>
-
-                    <article class="sample-card">
-                        <div class="sample-visual" style="background-color: #EFE8F4;">
-                            <span class="sample-label">Amigurumi</span>
-                            <span>Keepsake Bear</span>
-                        </div>
-                        <div class="sample-name">Hearthside Pocket Bear</div>
-                        <p class="sample-desc">Compact plush companion crafted with muted lilac and oat tones.</p>
-                        <div class="sample-price">From $12</div>
-                    </article>
-
-                    <article class="sample-card">
-                        <div class="sample-visual" style="background-color: var(--silver-wisteria);">
-                            <span class="sample-label">Crochet</span>
-                            <span>Botanical Stem</span>
-                        </div>
-                        <div class="sample-name">Lavender &amp; Tulip Bundle</div>
-                        <p class="sample-desc">Hand-shaped crochet blooms wrapped in natural twine and kraft paper.</p>
-                        <div class="sample-price">From $22</div>
-                    </article>
-
-                    <article class="sample-card">
-                        <div class="sample-visual" style="background-color: #E9E0EE;">
-                            <span class="sample-label">Crochet</span>
-                            <span>Textured Pouch</span>
-                        </div>
-                        <div class="sample-name">Woven Linen-Stitch Pouch</div>
-                        <p class="sample-desc">Structured small pouch with wooden button closure for daily essentials.</p>
-                        <div class="sample-price">From $14</div>
-                    </article>
-
-                    <article class="sample-card">
-                        <div class="sample-visual" style="background-color: var(--parchment-lilac);">
-                            <span class="sample-label">Amigurumi</span>
-                            <span>Garden Frog</span>
-                        </div>
-                        <div class="sample-name">Meadow Froggy Companion</div>
-                        <p class="sample-desc">Quiet woodland figure with a removable hooded shawl or cap.</p>
-                        <div class="sample-price">From $15</div>
-                    </article>
-
-                    <article class="sample-card">
-                        <div class="sample-visual" style="background-color: #EFE8F4;">
-                            <span class="sample-label">Crochet</span>
-                            <span>Table &amp; Neck</span>
-                        </div>
-                        <div class="sample-name">Picot Coasters &amp; Shawlette</div>
-                        <p class="sample-desc">Delicate scalloped edging suited for tea tables or cool evenings.</p>
-                        <div class="sample-price">From $16</div>
-                    </article>
+                <div class="ribbon-bow" aria-hidden="true">
+                    <div class="ribbon-knot-row">
+                        <span class="ribbon-loop"></span>
+                        <span class="ribbon-center"></span>
+                        <span class="ribbon-loop right"></span>
+                    </div>
+                    <div class="ribbon-tails">
+                        <span class="ribbon-tail"></span>
+                        <span class="ribbon-tail right"></span>
+                    </div>
                 </div>
+
+                <h3 class="section-heading" id="samplesHeading">Sample Amigurumi &amp; Crochet</h3>
+                <p class="section-sub" id="samplesSub">Representative pieces illustrating stitch texture, proportion, and palette</p>
+
+                <div class="samples-grid" id="samplesGrid"></div>
 
                 <div class="cta-center">
                     <button class="primary-btn" onclick="openPage('order', document.querySelector('.nav-btn[data-page=\"order\"]'))">
@@ -660,25 +877,42 @@
         <!-- TERMS & CONDITIONS PAGE -->
         <section id="terms" class="page">
             <div class="card">
-                <h3 class="section-heading">Terms &amp; Conditions</h3>
-                <p class="section-sub">Please read through how orders, deposits, and handmade care work</p>
+                <div class="ribbon-bow" aria-hidden="true">
+                    <div class="ribbon-knot-row">
+                        <span class="ribbon-loop"></span>
+                        <span class="ribbon-center"></span>
+                        <span class="ribbon-loop right"></span>
+                    </div>
+                    <div class="ribbon-tails">
+                        <span class="ribbon-tail"></span>
+                        <span class="ribbon-tail right"></span>
+                    </div>
+                </div>
 
-                <ul class="terms-list">
-                    <li><strong>Handmade Craftsmanship:</strong> Each item is worked by hand stitch by stitch, so subtle differences in size, tension, and shaping are a natural part of handmade work.</li>
-                    <li><strong>Deposits &amp; Yarn Sourcing:</strong> Custom orders are confirmed once yarn shades are agreed upon and a 50% deposit is received.</li>
-                    <li><strong>Turnaround Time:</strong> Most pieces take 5 to 14 days to complete, depending on design detail and current queue volume.</li>
-                    <li><strong>Adjustments:</strong> Changes to yarn colors or proportions can be requested before work begins or prior to final assembly.</li>
-                    <li><strong>Garment &amp; Plush Care:</strong> Hand-wash gently in cool water or spot-clean with mild soap; reshape and dry flat away from direct heat.</li>
-                    <li><strong>Cancellations:</strong> Orders canceled before yarn is purchased or stitching starts may be refunded; work already in progress is non-refundable.</li>
-                </ul>
+                <h3 class="section-heading" id="termsHeading">Terms &amp; Conditions</h3>
+                <p class="section-sub" id="termsSub">Please read through how orders, deposits, and handmade care work</p>
+
+                <ul class="terms-list" id="termsList"></ul>
             </div>
         </section>
 
         <!-- ORDER PAGE -->
         <section id="order" class="page">
             <div class="card">
-                <h3 class="section-heading">Commission &amp; Order Inquiry</h3>
-                <p class="section-sub">Compose your request below to send via WhatsApp or reach out on social media</p>
+                <div class="ribbon-bow" aria-hidden="true">
+                    <div class="ribbon-knot-row">
+                        <span class="ribbon-loop"></span>
+                        <span class="ribbon-center"></span>
+                        <span class="ribbon-loop right"></span>
+                    </div>
+                    <div class="ribbon-tails">
+                        <span class="ribbon-tail"></span>
+                        <span class="ribbon-tail right"></span>
+                    </div>
+                </div>
+
+                <h3 class="section-heading" id="orderHeading">Commission &amp; Order Inquiry</h3>
+                <p class="section-sub" id="orderSub">Compose your request below to send via WhatsApp or reach out on social media</p>
 
                 <form id="lilaOrderForm" class="order-form" onsubmit="prepareOrder(event)">
                     <div class="form-row">
@@ -739,10 +973,10 @@
                 <div class="socmed-box">
                     <p>Prefer messaging directly? Reach Lila Craft on WhatsApp or social channels:</p>
                     <div class="socmed-grid">
-                        <a id="waBottomLink" href="https://wa.me/6281234567890" target="_blank" class="pill-link wa">WhatsApp Direct</a>
-                        <a href="https://instagram.com/lilacraft.studio" target="_blank" class="pill-link">Instagram: @lilacraft.studio</a>
-                        <a href="https://tiktok.com/@lilacraft.studio" target="_blank" class="pill-link">TikTok: @lilacraft.studio</a>
-                        <a href="https://pinterest.com/lilacraftstudio" target="_blank" class="pill-link">Pinterest: @lilacraftstudio</a>
+                        <a id="waBottomLink" href="#" target="_blank" class="pill-link wa">WhatsApp Direct</a>
+                        <a id="igBottomLink" href="#" target="_blank" class="pill-link">Instagram</a>
+                        <a id="ttBottomLink" href="#" target="_blank" class="pill-link">TikTok</a>
+                        <a id="piBottomLink" href="#" target="_blank" class="pill-link">Pinterest</a>
                     </div>
                 </div>
             </div>
@@ -750,38 +984,362 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 Lila Craft &bull; Handcrafted Crochet &amp; Amigurumi</p>
+        <p id="footerText">&copy; 2026 <span class="admin-secret" onclick="handleSecretFooterClick()" title="Atelier">Lila Craft</span> &bull; Handcrafted Crochet &amp; Amigurumi</p>
     </footer>
 
+    <!-- HIDDEN ADMIN PANEL -->
+    <div id="adminBackdrop" class="admin-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div class="admin-panel">
+            <div class="admin-top">
+                <h2 id="adminTitle">Lila Craft • Admin Editor</h2>
+                <button type="button" class="close-btn" onclick="closeAdmin()">Close</button>
+            </div>
+
+            <form id="adminForm" onsubmit="saveAdminData(event)">
+                <div class="admin-group">
+                    <h3>Header, Welcome &amp; Headings</h3>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admEyebrow">Eyebrow Line</label>
+                            <input type="text" id="admEyebrow">
+                        </div>
+                        <div class="form-field">
+                            <label for="admTitle">Shop Title</label>
+                            <input type="text" id="admTitle">
+                        </div>
+                        <div class="form-field">
+                            <label for="admDivider">Divider Label</label>
+                            <input type="text" id="admDivider">
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom:10px;">
+                        <label for="admTagline">Header Tagline</label>
+                        <input type="text" id="admTagline">
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admWelcomeHeading">Welcome Heading</label>
+                            <input type="text" id="admWelcomeHeading">
+                        </div>
+                        <div class="form-field">
+                            <label for="admAtelierNote">Atelier Note</label>
+                            <input type="text" id="admAtelierNote">
+                        </div>
+                    </div>
+                    <div class="form-field" style="margin-bottom:10px;">
+                        <label for="admWelcomeText">Welcome Paragraph</label>
+                        <textarea id="admWelcomeText" rows="2"></textarea>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admSamplesHeading">Samples Heading</label>
+                            <input type="text" id="admSamplesHeading">
+                        </div>
+                        <div class="form-field">
+                            <label for="admSamplesSub">Samples Subtitle</label>
+                            <input type="text" id="admSamplesSub">
+                        </div>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admTermsHeading">Terms Heading</label>
+                            <input type="text" id="admTermsHeading">
+                        </div>
+                        <div class="form-field">
+                            <label for="admOrderHeading">Order Heading</label>
+                            <input type="text" id="admOrderHeading">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-group">
+                    <h3>WhatsApp &amp; Social Media Links</h3>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admWaNumber">WhatsApp Number (digits only)</label>
+                            <input type="text" id="admWaNumber">
+                        </div>
+                        <div class="form-field">
+                            <label for="admWaLabel">WhatsApp Button Label</label>
+                            <input type="text" id="admWaLabel">
+                        </div>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admIgLabel">Instagram Label</label>
+                            <input type="text" id="admIgLabel">
+                        </div>
+                        <div class="form-field">
+                            <label for="admIgUrl">Instagram URL</label>
+                            <input type="text" id="admIgUrl">
+                        </div>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admTtLabel">TikTok Label</label>
+                            <input type="text" id="admTtLabel">
+                        </div>
+                        <div class="form-field">
+                            <label for="admTtUrl">TikTok URL</label>
+                            <input type="text" id="admTtUrl">
+                        </div>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label for="admPiLabel">Pinterest Label</label>
+                            <input type="text" id="admPiLabel">
+                        </div>
+                        <div class="form-field">
+                            <label for="admPiUrl">Pinterest URL</label>
+                            <input type="text" id="admPiUrl">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-group">
+                    <h3>Sample Cards (Text, Price &amp; Picture)</h3>
+                    <div id="adminSamplesEditor"></div>
+                </div>
+
+                <div class="admin-group">
+                    <h3>Terms &amp; Conditions (One rule per line: Title | Description)</h3>
+                    <div class="form-field">
+                        <label for="admTermsRaw">Edit Terms</label>
+                        <textarea id="admTermsRaw" rows="6"></textarea>
+                    </div>
+                </div>
+
+                <div class="admin-footer-actions">
+                    <button type="button" class="reset-btn" onclick="resetAdminData()">Reset Defaults</button>
+                    <button type="submit" class="primary-btn" style="flex:1;">Save All Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
-        // Replace with Lila Craft's actual WhatsApp number (country code + number, no + or spaces)
-        const WHATSAPP_NUMBER = "6281234567890";
+        const STORAGE_KEY = "lila_craft_vintage_v1";
+
+        const DEFAULT_DATA = {
+            eyebrow: "Small-Batch Yarn & Needle Work",
+            title: "Lila Craft",
+            tagline: "Handcrafted crochet pieces and heirloom-style amigurumi made slowly at home in soft botanical hues.",
+            divider: "Lila Craft • Stitch & Hearth",
+            welcomeHeading: "Welcome to the Worktable",
+            welcomeText: "Every piece begins with quiet mornings, textured yarn, and unhurried stitches. Explore sample amigurumi and home crochet works below, then visit the Order Page to request a custom piece.",
+            atelierNote: "Custom commissions accepted in limited monthly batches",
+            samplesHeading: "Sample Amigurumi & Crochet",
+            samplesSub: "Representative pieces illustrating stitch texture, proportion, and palette",
+            termsHeading: "Terms & Conditions",
+            orderHeading: "Commission & Order Inquiry",
+            waNumber: "6281234567890",
+            waLabel: "WhatsApp",
+            igLabel: "Instagram: @lilacraft.studio",
+            igUrl: "https://instagram.com/lilacraft.studio",
+            ttLabel: "TikTok: @lilacraft.studio",
+            ttUrl: "https://tiktok.com/@lilacraft.studio",
+            piLabel: "Pinterest: @lilacraftstudio",
+            piUrl: "https://pinterest.com/lilacraftstudio",
+            samples: [
+                {
+                    tag: "Amigurumi",
+                    placeholderText: "Long-Ear Hare",
+                    name: "Wisteria Lop Hare",
+                    desc: "Soft cotton-blend hare with gentle ear drape and stitched details.",
+                    price: "From $18",
+                    image: "",
+                    bg: "#F6F1F8"
+                },
+                {
+                    tag: "Amigurumi",
+                    placeholderText: "Keepsake Bear",
+                    name: "Hearthside Pocket Bear",
+                    desc: "Compact plush companion crafted with muted lilac and oat tones.",
+                    price: "From $12",
+                    image: "",
+                    bg: "#EFE8F4"
+                },
+                {
+                    tag: "Crochet",
+                    placeholderText: "Botanical Stem",
+                    name: "Lavender & Tulip Bundle",
+                    desc: "Hand-shaped crochet blooms wrapped in natural twine and kraft paper.",
+                    price: "From $22",
+                    image: "",
+                    bg: "#DAD4DF"
+                },
+                {
+                    tag: "Crochet",
+                    placeholderText: "Textured Pouch",
+                    name: "Woven Linen-Stitch Pouch",
+                    desc: "Structured small pouch with wooden button closure for daily essentials.",
+                    price: "From $14",
+                    image: "",
+                    bg: "#E9E0EE"
+                },
+                {
+                    tag: "Amigurumi",
+                    placeholderText: "Garden Frog",
+                    name: "Meadow Froggy Companion",
+                    desc: "Quiet woodland figure with a removable hooded shawl or cap.",
+                    price: "From $15",
+                    image: "",
+                    bg: "#F6F1F8"
+                },
+                {
+                    tag: "Crochet",
+                    placeholderText: "Table & Neck",
+                    name: "Picot Coasters & Shawlette",
+                    desc: "Delicate scalloped edging suited for tea tables or cool evenings.",
+                    price: "From $16",
+                    image: "",
+                    bg: "#EFE8F4"
+                }
+            ],
+            terms: [
+                { title: "Handmade Craftsmanship", text: "Each item is worked by hand stitch by stitch, so subtle differences in size, tension, and shaping are a natural part of handmade work." },
+                { title: "Deposits & Yarn Sourcing", text: "Custom orders are confirmed once yarn shades are agreed upon and a 50% deposit is received." },
+                { title: "Turnaround Time", text: "Most pieces take 5 to 14 days to complete, depending on design detail and current queue volume." },
+                { title: "Adjustments", text: "Changes to yarn colors or proportions can be requested before work begins or prior to final assembly." },
+                { title: "Garment & Plush Care", text: "Hand-wash gently in cool water or spot-clean with mild soap; reshape and dry flat away from direct heat." },
+                { title: "Cancellations", text: "Orders canceled before yarn is purchased or stitching starts may be refunded; work already in progress is non-refundable." }
+            ]
+        };
+
+        function getSiteData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(DEFAULT_DATA),
+                    ...parsed,
+                    samples: Array.isArray(parsed.samples) && parsed.samples.length === 6 ? parsed.samples : structuredClone(DEFAULT_DATA.samples),
+                    terms: Array.isArray(parsed.terms) && parsed.terms.length ? parsed.terms : structuredClone(DEFAULT_DATA.terms)
+                };
+            } catch {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function setSiteData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function buildRibbonMarkup() {
+            return `
+                <div class="ribbon-bow small" aria-hidden="true">
+                    <div class="ribbon-knot-row">
+                        <span class="ribbon-loop"></span>
+                        <span class="ribbon-center"></span>
+                        <span class="ribbon-loop right"></span>
+                    </div>
+                    <div class="ribbon-tails">
+                        <span class="ribbon-tail"></span>
+                        <span class="ribbon-tail right"></span>
+                    </div>
+                </div>
+            `;
+        }
 
         function updateWhatsAppLinks(customMessage) {
-            const encoded = encodeURIComponent(customMessage || "Hello Lila Craft, I would like to inquire about a crochet or amigurumi order.");
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
-            document.getElementById("waTopLink").href = url;
-            document.getElementById("waBottomLink").href = url;
-            document.getElementById("waDirectSend").href = url;
+            const data = getSiteData();
+            const cleanNum = (data.waNumber || "6281234567890").replace(/\D/g, "");
+            const encoded = encodeURIComponent(customMessage || `Hello ${data.title}, I would like to inquire about a crochet or amigurumi order.`);
+            const waUrl = `https://wa.me/${cleanNum}?text=${encoded}`;
+
+            document.getElementById("waTopLink").href = waUrl;
+            document.getElementById("waTopLink").textContent = data.waLabel || "WhatsApp";
+            document.getElementById("waBottomLink").href = waUrl;
+            document.getElementById("waBottomLink").textContent = `${data.waLabel || "WhatsApp"} Direct`;
+            document.getElementById("waDirectSend").href = waUrl;
+        }
+
+        function renderSite() {
+            const data = getSiteData();
+
+            document.getElementById("metaTitle").textContent = `${data.title} • Handcrafted Crochet & Amigurumi`;
+            document.getElementById("headerEyebrow").textContent = data.eyebrow;
+            document.getElementById("headerTitle").textContent = data.title;
+            document.getElementById("headerTagline").textContent = data.tagline;
+            document.getElementById("dividerLabel").textContent = data.divider;
+            document.getElementById("welcomeHeading").textContent = data.welcomeHeading;
+            document.getElementById("welcomeText").textContent = data.welcomeText;
+            document.getElementById("atelierNote").textContent = data.atelierNote;
+            document.getElementById("samplesHeading").textContent = data.samplesHeading;
+            document.getElementById("samplesSub").textContent = data.samplesSub;
+            document.getElementById("termsHeading").textContent = data.termsHeading;
+            document.getElementById("orderHeading").textContent = data.orderHeading;
+
+            // Social links
+            const igTop = document.getElementById("igTopLink");
+            const igBot = document.getElementById("igBottomLink");
+            igTop.href = data.igUrl;
+            igBot.href = data.igUrl;
+            igTop.textContent = data.igLabel.split(":")[0] || "Instagram";
+            igBot.textContent = data.igLabel;
+
+            const ttTop = document.getElementById("ttTopLink");
+            const ttBot = document.getElementById("ttBottomLink");
+            ttTop.href = data.ttUrl;
+            ttBot.href = data.ttUrl;
+            ttTop.textContent = data.ttLabel.split(":")[0] || "TikTok";
+            ttBot.textContent = data.ttLabel;
+
+            const piTop = document.getElementById("piTopLink");
+            const piBot = document.getElementById("piBottomLink");
+            piTop.href = data.piUrl;
+            piBot.href = data.piUrl;
+            piTop.textContent = data.piLabel.split(":")[0] || "Pinterest";
+            piBot.textContent = data.piLabel;
+
+            // Samples
+            const samplesGrid = document.getElementById("samplesGrid");
+            samplesGrid.innerHTML = data.samples.map((s) => {
+                const mediaHtml = s.image
+                    ? `<img src="${s.image}" alt="${s.name}">`
+                    : `<span>${s.placeholderText}</span>`;
+                return `
+                    <article class="sample-card">
+                        ${buildRibbonMarkup()}
+                        <div class="sample-visual" style="background-color: ${s.bg || "#F6F1F8"};">
+                            <span class="sample-label">${s.tag}</span>
+                            ${mediaHtml}
+                        </div>
+                        <div class="sample-name">${s.name}</div>
+                        <p class="sample-desc">${s.desc}</p>
+                        <div class="sample-price">${s.price}</div>
+                    </article>
+                `;
+            }).join("");
+
+            // Terms
+            const termsList = document.getElementById("termsList");
+            termsList.innerHTML = data.terms.map((t) => `
+                <li><strong>${t.title}:</strong> ${t.text}</li>
+            `).join("");
+
+            // Footer
+            document.getElementById("footerText").innerHTML =
+                `&copy; 2026 <span class="admin-secret" onclick="handleSecretFooterClick()" title="Atelier">${data.title}</span> &bull; Handcrafted Crochet &amp; Amigurumi`;
+
+            updateWhatsAppLinks();
         }
 
         function openPage(pageId, buttonEl) {
             document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
             const target = document.getElementById(pageId);
-            if (target) {
-                target.classList.add("active");
-            }
+            if (target) target.classList.add("active");
 
             document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-            if (buttonEl) {
-                buttonEl.classList.add("active");
-            }
+            if (buttonEl) buttonEl.classList.add("active");
 
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function prepareOrder(event) {
             event.preventDefault();
+            const data = getSiteData();
 
             const name = document.getElementById("customerName").value.trim();
             const contact = document.getElementById("customerContact").value.trim();
@@ -791,7 +1349,7 @@
             const notes = document.getElementById("orderNotes").value.trim();
 
             const summary = [
-                "Hello Lila Craft, I would like to submit an order inquiry:",
+                `Hello ${data.title}, I would like to submit an order inquiry:`,
                 `- Name: ${name}`,
                 `- Contact: ${contact}`,
                 `- Category: ${itemType}`,
@@ -814,7 +1372,180 @@
             }
         }
 
-        updateWhatsAppLinks();
+        // --- ADMIN PANEL ---
+        let draftSamples = [];
+
+        function populateAdminForm() {
+            const data = getSiteData();
+            draftSamples = structuredClone(data.samples);
+
+            document.getElementById("admEyebrow").value = data.eyebrow;
+            document.getElementById("admTitle").value = data.title;
+            document.getElementById("admDivider").value = data.divider;
+            document.getElementById("admTagline").value = data.tagline;
+            document.getElementById("admWelcomeHeading").value = data.welcomeHeading;
+            document.getElementById("admWelcomeText").value = data.welcomeText;
+            document.getElementById("admAtelierNote").value = data.atelierNote;
+            document.getElementById("admSamplesHeading").value = data.samplesHeading;
+            document.getElementById("admSamplesSub").value = data.samplesSub;
+            document.getElementById("admTermsHeading").value = data.termsHeading;
+            document.getElementById("admOrderHeading").value = data.orderHeading;
+
+            document.getElementById("admWaNumber").value = data.waNumber;
+            document.getElementById("admWaLabel").value = data.waLabel;
+            document.getElementById("admIgLabel").value = data.igLabel;
+            document.getElementById("admIgUrl").value = data.igUrl;
+            document.getElementById("admTtLabel").value = data.ttLabel;
+            document.getElementById("admTtUrl").value = data.ttUrl;
+            document.getElementById("admPiLabel").value = data.piLabel;
+            document.getElementById("admPiUrl").value = data.piUrl;
+
+            const editor = document.getElementById("adminSamplesEditor");
+            editor.innerHTML = draftSamples.map((s, idx) => `
+                <div class="admin-sample-box">
+                    <h4>Sample ${idx + 1}: ${s.name}</h4>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label>Name</label>
+                            <input type="text" id="smpName-${idx}" value="${s.name.replace(/"/g, "&quot;")}">
+                        </div>
+                        <div class="form-field">
+                            <label>Price</label>
+                            <input type="text" id="smpPrice-${idx}" value="${s.price.replace(/"/g, "&quot;")}">
+                        </div>
+                        <div class="form-field">
+                            <label>Tag</label>
+                            <input type="text" id="smpTag-${idx}" value="${s.tag.replace(/"/g, "&quot;")}">
+                        </div>
+                    </div>
+                    <div class="admin-grid">
+                        <div class="form-field">
+                            <label>Description</label>
+                            <input type="text" id="smpDesc-${idx}" value="${s.desc.replace(/"/g, "&quot;")}">
+                        </div>
+                        <div class="form-field">
+                            <label>Picture URL or Upload File</label>
+                            <input type="text" id="smpImgUrl-${idx}" placeholder="https://... or leave blank" value="${s.image.startsWith("data:") ? "(Uploaded Image)" : s.image.replace(/"/g, "&quot;")}">
+                            <input type="file" accept="image/*" class="file-mini" onchange="handleSampleFile(${idx}, this)">
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            document.getElementById("admTermsRaw").value = data.terms.map(t => `${t.title} | ${t.text}`).join("\n");
+        }
+
+        function handleSampleFile(index, fileInput) {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                draftSamples[index].image = e.target.result;
+                document.getElementById(`smpImgUrl-${index}`).value = `(Uploaded: ${file.name})`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAdminData(event) {
+            event.preventDefault();
+            const current = getSiteData();
+
+            const updatedSamples = draftSamples.map((s, idx) => {
+                const urlInput = document.getElementById(`smpImgUrl-${idx}`).value.trim();
+                let finalImg = s.image;
+                if (!urlInput) {
+                    finalImg = "";
+                } else if (!urlInput.startsWith("(Uploaded")) {
+                    finalImg = urlInput;
+                }
+                return {
+                    ...s,
+                    name: document.getElementById(`smpName-${idx}`).value.trim(),
+                    price: document.getElementById(`smpPrice-${idx}`).value.trim(),
+                    tag: document.getElementById(`smpTag-${idx}`).value.trim(),
+                    desc: document.getElementById(`smpDesc-${idx}`).value.trim(),
+                    image: finalImg
+                };
+            });
+
+            const parsedTerms = document.getElementById("admTermsRaw").value
+                .split("\n")
+                .map(line => line.trim())
+                .filter(Boolean)
+                .map(line => {
+                    const idx = line.indexOf("|");
+                    if (idx === -1) return { title: "Policy", text: line };
+                    return {
+                        title: line.slice(0, idx).trim(),
+                        text: line.slice(idx + 1).trim()
+                    };
+                });
+
+            const nextData = {
+                ...current,
+                eyebrow: document.getElementById("admEyebrow").value.trim(),
+                title: document.getElementById("admTitle").value.trim(),
+                divider: document.getElementById("admDivider").value.trim(),
+                tagline: document.getElementById("admTagline").value.trim(),
+                welcomeHeading: document.getElementById("admWelcomeHeading").value.trim(),
+                welcomeText: document.getElementById("admWelcomeText").value.trim(),
+                atelierNote: document.getElementById("admAtelierNote").value.trim(),
+                samplesHeading: document.getElementById("admSamplesHeading").value.trim(),
+                samplesSub: document.getElementById("admSamplesSub").value.trim(),
+                termsHeading: document.getElementById("admTermsHeading").value.trim(),
+                orderHeading: document.getElementById("admOrderHeading").value.trim(),
+                waNumber: document.getElementById("admWaNumber").value.trim(),
+                waLabel: document.getElementById("admWaLabel").value.trim(),
+                igLabel: document.getElementById("admIgLabel").value.trim(),
+                igUrl: document.getElementById("admIgUrl").value.trim(),
+                ttLabel: document.getElementById("admTtLabel").value.trim(),
+                ttUrl: document.getElementById("admTtUrl").value.trim(),
+                piLabel: document.getElementById("admPiLabel").value.trim(),
+                piUrl: document.getElementById("admPiUrl").value.trim(),
+                samples: updatedSamples,
+                terms: parsedTerms.length ? parsedTerms : current.terms
+            };
+
+            setSiteData(nextData);
+            renderSite();
+            closeAdmin();
+            alert("Lila Craft updates saved.");
+        }
+
+        function resetAdminData() {
+            if (confirm("Restore default text, sample pictures, and links?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderSite();
+                populateAdminForm();
+            }
+        }
+
+        let footerTapCount = 0;
+        function handleSecretFooterClick() {
+            footerTapCount++;
+            if (footerTapCount >= 3) {
+                footerTapCount = 0;
+                openAdmin();
+            }
+        }
+
+        function openAdmin() {
+            populateAdminForm();
+            document.getElementById("adminBackdrop").classList.add("open");
+        }
+
+        function closeAdmin() {
+            document.getElementById("adminBackdrop").classList.remove("open");
+        }
+
+        window.addEventListener("keydown", function(e) {
+            if (e.altKey && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+                e.preventDefault();
+                openAdmin();
+            }
+        });
+
+        renderSite();
     </script>
 </body>
 </html>
