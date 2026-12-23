@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lila Craft • Handmade Crochet & Amigurumi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Lila Craft • Handcrafted Crochet &amp; Amigurumi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --midnight-orchid: #312A44;
@@ -12,8 +12,9 @@
             --iris-mist: #BAA0C8;
             --plum-blossom: #D7C5D6;
             --silver-wisteria: #DAD4DF;
-            --soft-petal: #F5EFF7;
-            --cream-yarn: #FCF9FD;
+            --parchment-lilac: #F6F1F8;
+            --linen-cream: #FCF9FD;
+            --ink-muted: #5B4E66;
             --wa-green: #25D366;
             --wa-dark: #158A43;
         }
@@ -22,79 +23,80 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Quicksand', sans-serif;
         }
 
         body {
-            background-color: var(--cream-yarn);
+            background-color: var(--linen-cream);
             color: var(--midnight-orchid);
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.65;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
             background-image:
-                radial-gradient(var(--plum-blossom) 1.5px, transparent 1.5px),
-                radial-gradient(var(--iris-mist) 1.2px, transparent 1.2px);
-            background-size: 42px 42px;
-            background-position: 0 0, 21px 21px;
+                radial-gradient(rgba(186, 160, 200, 0.24) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(246, 241, 248, 0.7) 0%, rgba(252, 249, 253, 0.95) 100%);
+            background-size: 28px 28px, 100% 100%;
         }
 
-        /* Header */
+        h1, h2, h3, h4, .classic-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        /* Editorial Vintage Header */
         header {
-            background: linear-gradient(180deg, var(--soft-petal) 0%, var(--plum-blossom) 100%);
-            border-bottom: 3px dashed var(--dusky-lilac);
-            padding: 28px 16px 24px;
+            background: linear-gradient(180deg, var(--parchment-lilac) 0%, var(--plum-blossom) 100%);
+            border-bottom: 1px solid var(--iris-mist);
+            box-shadow: inset 0 -4px 0 rgba(252, 249, 253, 0.65);
+            padding: 34px 18px 28px;
             text-align: center;
         }
 
-        .brand-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .brand-icon {
-            font-size: 2.3rem;
-            filter: drop-shadow(0 2px 4px rgba(49, 42, 68, 0.15));
+        .eyebrow {
+            font-family: 'Lora', Georgia, serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
         }
 
         h1 {
-            font-family: 'Fredoka One', cursive;
-            font-size: 2.3rem;
+            font-size: 2.9rem;
+            line-height: 1.1;
             color: var(--midnight-orchid);
-            letter-spacing: 0.5px;
-            text-shadow: 2px 2px 0px var(--silver-wisteria);
+            margin-bottom: 8px;
         }
 
         .tagline {
             font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--dusky-lilac);
-            margin-bottom: 18px;
+            color: var(--ink-muted);
+            max-width: 560px;
+            margin: 0 auto 20px;
         }
 
-        /* Top Quick Socmed & WhatsApp Links */
+        /* Quick Socmed & WhatsApp Links */
         .top-links {
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 18px;
+            margin-bottom: 22px;
         }
 
         .pill-link {
             text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 700;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 0.84rem;
             color: var(--midnight-orchid);
-            background-color: var(--cream-yarn);
-            border: 2px solid var(--iris-mist);
-            border-radius: 999px;
+            background-color: var(--linen-cream);
+            border: 1px solid var(--dusky-lilac);
+            border-radius: 6px;
             padding: 6px 14px;
-            box-shadow: 0 3px 0 var(--iris-mist);
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
@@ -102,24 +104,22 @@
         }
 
         .pill-link:hover {
-            transform: translateY(-2px);
-            background-color: var(--soft-petal);
+            background-color: var(--parchment-lilac);
+            border-color: var(--midnight-orchid);
+            transform: translateY(-1px);
         }
 
         .pill-link.wa {
-            background-color: #EAFBF0;
-            border-color: var(--wa-green);
-            box-shadow: 0 3px 0 var(--wa-green);
-            color: var(--wa-dark);
+            background-color: #EEF9F2;
+            border-color: #489E6B;
+            color: #1B5E37;
         }
 
         .pill-link.wa:hover {
-            background-color: var(--wa-green);
-            color: #fff;
-            box-shadow: 0 3px 0 var(--wa-dark);
+            background-color: #DCF3E5;
         }
 
-        /* Main Page Buttons */
+        /* Classic Navigation Buttons */
         nav {
             display: flex;
             justify-content: center;
@@ -130,50 +130,52 @@
         }
 
         .nav-btn {
-            background-color: var(--cream-yarn);
-            border: 2.5px solid var(--dusky-lilac);
-            border-radius: 22px;
-            padding: 10px 22px;
-            font-size: 0.96rem;
-            font-weight: 700;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background-color: var(--linen-cream);
+            border: 1px solid var(--dusky-lilac);
+            border-radius: 8px;
+            padding: 9px 22px;
             color: var(--midnight-orchid);
             cursor: pointer;
-            box-shadow: 0 4px 0 var(--iris-mist);
+            box-shadow: 0 2px 0 var(--iris-mist);
             transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
         }
 
         .nav-btn:hover {
-            transform: translateY(-2px);
-            background-color: var(--soft-petal);
+            background-color: var(--parchment-lilac);
+            transform: translateY(-1px);
         }
 
         .nav-btn.active {
             background-color: var(--midnight-orchid);
             border-color: var(--midnight-orchid);
-            color: var(--cream-yarn);
-            box-shadow: 0 4px 0 var(--dusky-lilac);
+            color: var(--linen-cream);
+            box-shadow: 0 2px 0 var(--dusky-lilac);
         }
 
-        /* Stitched Flower Divider */
+        /* Vintage Rule Divider */
         .divider {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            max-width: 640px;
-            margin: 26px auto;
+            gap: 16px;
+            max-width: 660px;
+            margin: 28px auto;
             color: var(--dusky-lilac);
-            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
             user-select: none;
         }
 
         .divider-line {
-            height: 2px;
+            height: 1px;
             flex-grow: 1;
-            border-top: 2px dashed var(--iris-mist);
+            background: linear-gradient(90deg, transparent, var(--iris-mist), transparent);
         }
 
         /* Main Container */
@@ -182,164 +184,180 @@
             max-width: 920px;
             width: 100%;
             margin: 0 auto;
-            padding: 10px 16px 50px;
+            padding: 6px 18px 54px;
         }
 
         .page {
             display: none;
-            animation: softAppear 0.35s ease forwards;
+            animation: softFade 0.35s ease forwards;
         }
 
         .page.active {
             display: block;
         }
 
-        @keyframes softAppear {
-            from { opacity: 0; transform: translateY(8px); }
+        @keyframes softFade {
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Cards */
+        /* Homey Framed Cards */
         .card {
             background-color: #FFFFFF;
-            border: 3px solid var(--plum-blossom);
-            border-radius: 26px;
-            padding: 24px;
-            margin-bottom: 24px;
-            box-shadow: 0 7px 0 var(--silver-wisteria);
-            position: relative;
+            border: 1px solid var(--plum-blossom);
+            border-radius: 14px;
+            padding: 26px;
+            margin-bottom: 26px;
+            box-shadow: 0 8px 24px rgba(49, 42, 68, 0.05);
         }
 
-        .stitched-inner {
-            border: 2px dashed var(--iris-mist);
-            border-radius: 20px;
-            padding: 20px;
-            background-color: var(--soft-petal);
+        .framed-inset {
+            border: 1px dashed var(--iris-mist);
+            border-radius: 10px;
+            padding: 24px 22px;
+            background-color: var(--parchment-lilac);
             text-align: center;
         }
 
         .welcome-box h2 {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.5rem;
+            font-size: 2rem;
             color: var(--midnight-orchid);
             margin-bottom: 8px;
         }
 
         .welcome-box p {
-            color: var(--dusky-lilac);
-            font-weight: 600;
+            color: var(--ink-muted);
             font-size: 0.96rem;
-            line-height: 1.5;
+            max-width: 640px;
+            margin: 0 auto;
         }
 
-        .yarn-tag {
+        .atelier-note {
             display: inline-block;
-            margin-top: 12px;
-            background-color: var(--plum-blossom);
+            margin-top: 14px;
+            padding: 5px 16px;
+            border-top: 1px solid var(--iris-mist);
+            border-bottom: 1px solid var(--iris-mist);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.05rem;
             color: var(--midnight-orchid);
-            border: 1.5px solid var(--dusky-lilac);
-            padding: 6px 16px;
-            border-radius: 999px;
-            font-size: 0.84rem;
-            font-weight: 700;
         }
 
         .section-heading {
-            font-family: 'Fredoka One', cursive;
-            font-size: 1.45rem;
+            font-size: 1.9rem;
             color: var(--midnight-orchid);
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 6px;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            margin-bottom: 22px;
         }
 
         /* Sample Grid */
         .samples-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
             gap: 20px;
         }
 
         .sample-card {
-            background-color: var(--cream-yarn);
-            border: 2px solid var(--iris-mist);
-            border-radius: 20px;
+            background-color: var(--linen-cream);
+            border: 1px solid var(--plum-blossom);
+            border-radius: 12px;
             padding: 14px;
             text-align: center;
-            box-shadow: 0 4px 0 var(--plum-blossom);
-            transition: transform 0.2s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
         .sample-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
+            border-color: var(--dusky-lilac);
         }
 
         .sample-visual {
             width: 100%;
-            aspect-ratio: 1 / 1;
-            border-radius: 15px;
+            aspect-ratio: 4 / 3;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3.4rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            color: var(--midnight-orchid);
             margin-bottom: 12px;
-            border: 2px dashed var(--dusky-lilac);
+            border: 1px dashed var(--iris-mist);
             position: relative;
+            padding: 12px;
         }
 
-        .sample-badge {
+        .sample-label {
             position: absolute;
-            bottom: 8px;
-            background: rgba(252, 249, 253, 0.92);
-            color: var(--midnight-orchid);
-            border: 1px solid var(--iris-mist);
+            top: 8px;
+            left: 8px;
+            background: rgba(252, 249, 253, 0.9);
+            color: var(--ink-muted);
+            border: 1px solid var(--plum-blossom);
+            font-family: 'Lora', Georgia, serif;
+            font-style: normal;
             font-size: 0.72rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
         }
 
         .sample-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
             font-weight: 700;
-            font-size: 1.02rem;
+            font-size: 1.32rem;
             color: var(--midnight-orchid);
             margin-bottom: 4px;
         }
 
         .sample-desc {
-            font-size: 0.85rem;
-            color: var(--dusky-lilac);
-            margin-bottom: 8px;
-            line-height: 1.35;
+            font-size: 0.87rem;
+            color: var(--ink-muted);
+            margin-bottom: 12px;
         }
 
         .sample-price {
-            font-weight: 700;
-            font-size: 0.95rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.1rem;
             color: var(--midnight-orchid);
-            background-color: var(--plum-blossom);
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 12px;
+            border-top: 1px dashed var(--iris-mist);
+            padding-top: 8px;
         }
 
         .cta-center {
             text-align: center;
-            margin-top: 22px;
+            margin-top: 26px;
         }
 
         .primary-btn {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
             background-color: var(--dusky-lilac);
             color: #FFFFFF;
-            border: 2px solid var(--midnight-orchid);
-            border-radius: 18px;
-            padding: 12px 24px;
-            font-size: 0.98rem;
-            font-weight: 700;
+            border: 1px solid var(--midnight-orchid);
+            border-radius: 8px;
+            padding: 11px 26px;
             cursor: pointer;
-            box-shadow: 0 4px 0 var(--midnight-orchid);
+            box-shadow: 0 3px 0 var(--midnight-orchid);
             transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
@@ -348,34 +366,45 @@
         }
 
         .primary-btn:hover {
-            transform: translateY(-2px);
             background-color: var(--midnight-orchid);
+            transform: translateY(-1px);
         }
 
         /* Terms & Conditions */
         .terms-list {
             list-style: none;
+            counter-reset: term-counter;
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
         .terms-list li {
-            background-color: var(--cream-yarn);
-            border: 2px dashed var(--iris-mist);
-            border-radius: 16px;
-            padding: 14px 16px 14px 44px;
+            counter-increment: term-counter;
+            background-color: var(--linen-cream);
+            border: 1px solid var(--plum-blossom);
+            border-left: 4px solid var(--dusky-lilac);
+            border-radius: 8px;
+            padding: 14px 18px 14px 48px;
             position: relative;
-            line-height: 1.5;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
+            color: var(--ink-muted);
+        }
+
+        .terms-list li strong {
+            color: var(--midnight-orchid);
         }
 
         .terms-list li::before {
-            content: "🧶";
-            position: absolute;
-            left: 14px;
-            top: 13px;
+            content: "0" counter(term-counter);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 700;
             font-size: 1.15rem;
+            color: var(--dusky-lilac);
+            position: absolute;
+            left: 16px;
+            top: 12px;
         }
 
         /* Order Form */
@@ -398,17 +427,19 @@
         }
 
         label {
-            font-size: 0.9rem;
-            font-weight: 700;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.12rem;
+            font-weight: 600;
             color: var(--midnight-orchid);
         }
 
         input, select, textarea {
-            background-color: var(--cream-yarn);
-            border: 2px solid var(--plum-blossom);
-            border-radius: 15px;
-            padding: 11px 15px;
-            font-size: 0.95rem;
+            font-family: 'Lora', Georgia, serif;
+            background-color: var(--linen-cream);
+            border: 1px solid var(--iris-mist);
+            border-radius: 8px;
+            padding: 11px 14px;
+            font-size: 0.93rem;
             color: var(--midnight-orchid);
             outline: none;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -416,15 +447,15 @@
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--dusky-lilac);
-            box-shadow: 0 0 0 3px rgba(186, 160, 200, 0.3);
+            box-shadow: 0 0 0 3px rgba(186, 160, 200, 0.22);
         }
 
         .order-summary-box {
             display: none;
-            margin-top: 20px;
-            background-color: var(--soft-petal);
-            border: 2px dashed var(--dusky-lilac);
-            border-radius: 18px;
+            margin-top: 22px;
+            background-color: var(--parchment-lilac);
+            border: 1px dashed var(--dusky-lilac);
+            border-radius: 10px;
             padding: 18px;
         }
 
@@ -433,7 +464,7 @@
         }
 
         .order-summary-box h4 {
-            font-family: 'Fredoka One', cursive;
+            font-size: 1.45rem;
             margin-bottom: 8px;
             color: var(--midnight-orchid);
         }
@@ -441,9 +472,10 @@
         .order-summary-box pre {
             white-space: pre-wrap;
             background: #fff;
-            border: 1.5px solid var(--plum-blossom);
-            border-radius: 12px;
-            padding: 12px;
+            border: 1px solid var(--plum-blossom);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: 'Lora', Georgia, serif;
             font-size: 0.88rem;
             color: var(--midnight-orchid);
             margin-bottom: 14px;
@@ -457,14 +489,17 @@
 
         .wa-send-btn {
             text-decoration: none;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
             background-color: var(--wa-green);
             color: #fff;
-            border: 2px solid var(--wa-dark);
-            border-radius: 16px;
-            padding: 11px 20px;
-            font-weight: 700;
-            font-size: 0.94rem;
-            box-shadow: 0 3px 0 var(--wa-dark);
+            border: 1px solid var(--wa-dark);
+            border-radius: 8px;
+            padding: 10px 20px;
+            box-shadow: 0 2px 0 var(--wa-dark);
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -472,20 +507,20 @@
         }
 
         .wa-send-btn:hover {
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .socmed-box {
-            margin-top: 24px;
+            margin-top: 26px;
             padding-top: 20px;
-            border-top: 2px dashed var(--plum-blossom);
+            border-top: 1px dashed var(--iris-mist);
             text-align: center;
         }
 
         .socmed-box p {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--dusky-lilac);
+            font-style: italic;
+            font-size: 0.92rem;
+            color: var(--ink-muted);
             margin-bottom: 12px;
         }
 
@@ -498,13 +533,14 @@
 
         /* Footer */
         footer {
-            background-color: var(--plum-blossom);
-            border-top: 3px dashed var(--dusky-lilac);
-            padding: 18px 15px;
+            background-color: var(--parchment-lilac);
+            border-top: 1px solid var(--plum-blossom);
+            padding: 20px 16px;
             text-align: center;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--midnight-orchid);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--ink-muted);
             margin-top: auto;
         }
     </style>
@@ -512,30 +548,27 @@
 <body>
 
     <header>
-        <div class="brand-row">
-            <span class="brand-icon">🧶</span>
-            <h1>Lila Craft</h1>
-            <span class="brand-icon">🪻</span>
-        </div>
-        <p class="tagline">Handmade Crochet & Cozy Amigurumi • Stitched with Soft Lavender Love</p>
+        <div class="eyebrow">Small-Batch Yarn &amp; Needle Work</div>
+        <h1>Lila Craft</h1>
+        <p class="tagline">Handcrafted crochet pieces and heirloom-style amigurumi made slowly at home in soft botanical hues.</p>
 
         <div class="top-links">
-            <a id="waTopLink" href="https://wa.me/6281234567890" target="_blank" class="pill-link wa">💬 WhatsApp</a>
-            <a href="https://instagram.com/lilacraft.studio" target="_blank" class="pill-link">📸 Instagram</a>
-            <a href="https://tiktok.com/@lilacraft.studio" target="_blank" class="pill-link">🎵 TikTok</a>
-            <a href="https://pinterest.com/lilacraftstudio" target="_blank" class="pill-link">📌 Pinterest</a>
+            <a id="waTopLink" href="https://wa.me/6281234567890" target="_blank" class="pill-link wa">WhatsApp</a>
+            <a href="https://instagram.com/lilacraft.studio" target="_blank" class="pill-link">Instagram</a>
+            <a href="https://tiktok.com/@lilacraft.studio" target="_blank" class="pill-link">TikTok</a>
+            <a href="https://pinterest.com/lilacraftstudio" target="_blank" class="pill-link">Pinterest</a>
         </div>
 
         <nav aria-label="Main pages">
-            <button class="nav-btn active" data-page="home" onclick="openPage('home', this)">🏡 Home</button>
-            <button class="nav-btn" data-page="terms" onclick="openPage('terms', this)">📜 Terms & Conditions</button>
-            <button class="nav-btn" data-page="order" onclick="openPage('order', this)">💌 Order Page</button>
+            <button class="nav-btn active" data-page="home" onclick="openPage('home', this)">Home</button>
+            <button class="nav-btn" data-page="terms" onclick="openPage('terms', this)">Terms &amp; Conditions</button>
+            <button class="nav-btn" data-page="order" onclick="openPage('order', this)">Order Page</button>
         </nav>
     </header>
 
     <div class="divider">
         <div class="divider-line"></div>
-        <span>🪻 ✿ 🧶 ✿ 🪻</span>
+        <span>Lila Craft &bull; Stitch &amp; Hearth</span>
         <div class="divider-line"></div>
     </div>
 
@@ -543,80 +576,82 @@
         <!-- HOME PAGE -->
         <section id="home" class="page active">
             <div class="card welcome-box">
-                <div class="stitched-inner">
-                    <h2>Welcome to Lila Craft!</h2>
-                    <p>Every stitch is lovingly crocheted by hand using soft cotton and plush yarns. Browse our sample amigurumi plushies and cozy crochet pieces below, then hop over to the Order Page to request your custom make.</p>
-                    <span class="yarn-tag">✨ Handmade Slots Open • Custom Colors Available ✨</span>
+                <div class="framed-inset">
+                    <h2>Welcome to the Worktable</h2>
+                    <p>Every piece begins with quiet mornings, textured yarn, and unhurried stitches. Explore sample amigurumi and home crochet works below, then visit the Order Page to request a custom piece.</p>
+                    <span class="atelier-note">Custom commissions accepted in limited monthly batches</span>
                 </div>
             </div>
 
             <div class="card">
-                <h3 class="section-heading">🧸 Sample Amigurumi & Crochet Creations 🧸</h3>
+                <h3 class="section-heading">Sample Amigurumi &amp; Crochet</h3>
+                <p class="section-sub">Representative pieces illustrating stitch texture, proportion, and palette</p>
+
                 <div class="samples-grid">
                     <article class="sample-card">
-                        <div class="sample-visual" style="background-color: var(--soft-petal);">
-                            <span>🐰</span>
-                            <span class="sample-badge">Amigurumi Sample</span>
+                        <div class="sample-visual" style="background-color: var(--parchment-lilac);">
+                            <span class="sample-label">Amigurumi</span>
+                            <span>Long-Ear Hare</span>
                         </div>
-                        <div class="sample-name">Lilac Floppy Bunny</div>
-                        <p class="sample-desc">Plush yarn bunny with embroidered nose and optional ribbon collar.</p>
-                        <span class="sample-price">From $18</span>
+                        <div class="sample-name">Wisteria Lop Hare</div>
+                        <p class="sample-desc">Soft cotton-blend hare with gentle ear drape and stitched details.</p>
+                        <div class="sample-price">From $18</div>
                     </article>
 
                     <article class="sample-card">
                         <div class="sample-visual" style="background-color: #EFE8F4;">
-                            <span>🐻</span>
-                            <span class="sample-badge">Amigurumi Sample</span>
+                            <span class="sample-label">Amigurumi</span>
+                            <span>Keepsake Bear</span>
                         </div>
-                        <div class="sample-name">Pocket Mini Bear</div>
-                        <p class="sample-desc">Chubby palm-sized teddy bear keychain or desk buddy.</p>
-                        <span class="sample-price">From $12</span>
+                        <div class="sample-name">Hearthside Pocket Bear</div>
+                        <p class="sample-desc">Compact plush companion crafted with muted lilac and oat tones.</p>
+                        <div class="sample-price">From $12</div>
                     </article>
 
                     <article class="sample-card">
                         <div class="sample-visual" style="background-color: var(--silver-wisteria);">
-                            <span>🌷</span>
-                            <span class="sample-badge">Crochet Sample</span>
+                            <span class="sample-label">Crochet</span>
+                            <span>Botanical Stem</span>
                         </div>
-                        <div class="sample-name">Crochet Tulip Bouquet</div>
-                        <p class="sample-desc">Everlasting handmade floral stems wrapped in soft pastel paper.</p>
-                        <span class="sample-price">From $22</span>
+                        <div class="sample-name">Lavender &amp; Tulip Bundle</div>
+                        <p class="sample-desc">Hand-shaped crochet blooms wrapped in natural twine and kraft paper.</p>
+                        <div class="sample-price">From $22</div>
                     </article>
 
                     <article class="sample-card">
-                        <div class="sample-visual" style="background-color: #EAE0EE;">
-                            <span>🎧</span>
-                            <span class="sample-badge">Crochet Sample</span>
+                        <div class="sample-visual" style="background-color: #E9E0EE;">
+                            <span class="sample-label">Crochet</span>
+                            <span>Textured Pouch</span>
                         </div>
-                        <div class="sample-name">Cozy Earbud & Bag Pouch</div>
-                        <p class="sample-desc">Textured granny-stitch or single-crochet pouch with button loop.</p>
-                        <span class="sample-price">From $14</span>
+                        <div class="sample-name">Woven Linen-Stitch Pouch</div>
+                        <p class="sample-desc">Structured small pouch with wooden button closure for daily essentials.</p>
+                        <div class="sample-price">From $14</div>
                     </article>
 
                     <article class="sample-card">
-                        <div class="sample-visual" style="background-color: var(--soft-petal);">
-                            <span>🍓</span>
-                            <span class="sample-badge">Amigurumi Sample</span>
+                        <div class="sample-visual" style="background-color: var(--parchment-lilac);">
+                            <span class="sample-label">Amigurumi</span>
+                            <span>Garden Frog</span>
                         </div>
-                        <div class="sample-name">Berry Froggy Charm</div>
-                        <p class="sample-desc">Cute little frog wearing a tiny berry or flower hat.</p>
-                        <span class="sample-price">From $15</span>
+                        <div class="sample-name">Meadow Froggy Companion</div>
+                        <p class="sample-desc">Quiet woodland figure with a removable hooded shawl or cap.</p>
+                        <div class="sample-price">From $15</div>
                     </article>
 
                     <article class="sample-card">
                         <div class="sample-visual" style="background-color: #EFE8F4;">
-                            <span>🧣</span>
-                            <span class="sample-badge">Crochet Sample</span>
+                            <span class="sample-label">Crochet</span>
+                            <span>Table &amp; Neck</span>
                         </div>
-                        <div class="sample-name">Scallop Trim Scarf / Coaster Set</div>
-                        <p class="sample-desc">Soft hand-crocheted accents made in custom lilac & cream tones.</p>
-                        <span class="sample-price">From $16</span>
+                        <div class="sample-name">Picot Coasters &amp; Shawlette</div>
+                        <p class="sample-desc">Delicate scalloped edging suited for tea tables or cool evenings.</p>
+                        <div class="sample-price">From $16</div>
                     </article>
                 </div>
 
                 <div class="cta-center">
                     <button class="primary-btn" onclick="openPage('order', document.querySelector('.nav-btn[data-page=\"order\"]'))">
-                        💌 Go to Order Page
+                        Proceed to Order Page
                     </button>
                 </div>
             </div>
@@ -625,14 +660,16 @@
         <!-- TERMS & CONDITIONS PAGE -->
         <section id="terms" class="page">
             <div class="card">
-                <h3 class="section-heading">📜 Terms & Conditions 📜</h3>
+                <h3 class="section-heading">Terms &amp; Conditions</h3>
+                <p class="section-sub">Please read through how orders, deposits, and handmade care work</p>
+
                 <ul class="terms-list">
-                    <li><strong>Handmade Nature:</strong> Because every piece is crocheted by hand, slight variations in stitch tension, size, and placement make each item unique.</li>
-                    <li><strong>Custom Orders & Deposits:</strong> Custom amigurumi and crochet requests require confirmation of yarn colors and a 50% deposit before stitching begins.</li>
-                    <li><strong>Production Time:</strong> Standard pieces take 5 to 14 days depending on size, detail, and current order queue.</li>
-                    <li><strong>Revisions:</strong> Minor color or accessory adjustments can be requested before yarn is cut or sewn together.</li>
-                    <li><strong>Care Instructions:</strong> Spot-clean gently with a damp cloth or hand-wash cool; lay flat to dry and avoid high heat or harsh machine cycles.</li>
-                    <li><strong>Cancellations & Refunds:</strong> Orders canceled before work starts are eligible for a refund; once yarn is purchased or stitching begins, deposits are non-refundable.</li>
+                    <li><strong>Handmade Craftsmanship:</strong> Each item is worked by hand stitch by stitch, so subtle differences in size, tension, and shaping are a natural part of handmade work.</li>
+                    <li><strong>Deposits &amp; Yarn Sourcing:</strong> Custom orders are confirmed once yarn shades are agreed upon and a 50% deposit is received.</li>
+                    <li><strong>Turnaround Time:</strong> Most pieces take 5 to 14 days to complete, depending on design detail and current queue volume.</li>
+                    <li><strong>Adjustments:</strong> Changes to yarn colors or proportions can be requested before work begins or prior to final assembly.</li>
+                    <li><strong>Garment &amp; Plush Care:</strong> Hand-wash gently in cool water or spot-clean with mild soap; reshape and dry flat away from direct heat.</li>
+                    <li><strong>Cancellations:</strong> Orders canceled before yarn is purchased or stitching starts may be refunded; work already in progress is non-refundable.</li>
                 </ul>
             </div>
         </section>
@@ -640,32 +677,30 @@
         <!-- ORDER PAGE -->
         <section id="order" class="page">
             <div class="card">
-                <h3 class="section-heading">💌 Order Page 💌</h3>
-                <p style="text-align:center; color:var(--dusky-lilac); font-weight:600; margin-bottom:20px; font-size:0.93rem;">
-                    Fill out your crochet or amigurumi details below to prepare your order for WhatsApp or reach out via our social media!
-                </p>
+                <h3 class="section-heading">Commission &amp; Order Inquiry</h3>
+                <p class="section-sub">Compose your request below to send via WhatsApp or reach out on social media</p>
 
                 <form id="lilaOrderForm" class="order-form" onsubmit="prepareOrder(event)">
                     <div class="form-row">
                         <div class="form-field">
                             <label for="customerName">Your Name *</label>
-                            <input type="text" id="customerName" required placeholder="e.g. Lila / @lilac_days">
+                            <input type="text" id="customerName" required placeholder="e.g. Clara / @clara_notes">
                         </div>
                         <div class="form-field">
                             <label for="customerContact">Your WhatsApp or Social Handle *</label>
-                            <input type="text" id="customerContact" required placeholder="e.g. +62 812... or @username">
+                            <input type="text" id="customerContact" required placeholder="e.g. +62 812... or @handle">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-field">
-                            <label for="itemType">What would you like to order? *</label>
+                            <label for="itemType">Piece Category *</label>
                             <select id="itemType" required>
-                                <option value="">-- Choose Creation Type --</option>
-                                <option value="Amigurumi Plushie">Amigurumi Plushie</option>
-                                <option value="Mini Keychain / Charm">Mini Keychain / Charm</option>
-                                <option value="Crochet Flowers / Bouquet">Crochet Flowers / Bouquet</option>
-                                <option value="Crochet Pouch / Accessory">Crochet Pouch / Accessory</option>
+                                <option value="">-- Select Creation Type --</option>
+                                <option value="Amigurumi Figure">Amigurumi Figure</option>
+                                <option value="Pocket Plush / Charm">Pocket Plush / Charm</option>
+                                <option value="Crochet Botanicals">Crochet Botanicals</option>
+                                <option value="Pouch, Coaster or Wrap">Pouch, Coaster or Wrap</option>
                                 <option value="Custom Request">Custom Request</option>
                             </select>
                         </div>
@@ -680,34 +715,34 @@
                     </div>
 
                     <div class="form-field">
-                        <label for="yarnColors">Preferred Colors & Yarn Vibe *</label>
-                        <input type="text" id="yarnColors" required placeholder="e.g. Soft lilac, cream, plum blossom, pastel ribbon">
+                        <label for="yarnColors">Palette &amp; Yarn Notes *</label>
+                        <input type="text" id="yarnColors" required placeholder="e.g. Midnight orchid, silver wisteria, warm cream">
                     </div>
 
                     <div class="form-field">
-                        <label for="orderNotes">Design Details, Size, or Special Requests *</label>
-                        <textarea id="orderNotes" rows="4" required placeholder="Tell us about the character, expression, accessories, gift note, or target date..."></textarea>
+                        <label for="orderNotes">Design Details, Size &amp; Timeline *</label>
+                        <textarea id="orderNotes" rows="4" required placeholder="Share desired dimensions, outfit or accessory ideas, gift notes, or preferred dates..."></textarea>
                     </div>
 
-                    <button type="submit" class="primary-btn">✨ Create Order Message ✨</button>
+                    <button type="submit" class="primary-btn">Prepare Order Note</button>
                 </form>
 
                 <div id="orderSummaryBox" class="order-summary-box">
-                    <h4>🌸 Your Order Summary is Ready!</h4>
+                    <h4>Prepared Order Summary</h4>
                     <pre id="orderSummaryText"></pre>
                     <div class="send-actions">
-                        <a id="waDirectSend" href="#" target="_blank" class="wa-send-btn">💬 Send Order on WhatsApp</a>
-                        <button type="button" class="primary-btn" onclick="copyOrderText()">📋 Copy Order Text</button>
+                        <a id="waDirectSend" href="#" target="_blank" class="wa-send-btn">Send via WhatsApp</a>
+                        <button type="button" class="primary-btn" onclick="copyOrderText()">Copy Summary</button>
                     </div>
                 </div>
 
                 <div class="socmed-box">
-                    <p>Or message Lila Craft directly on WhatsApp & social media:</p>
+                    <p>Prefer messaging directly? Reach Lila Craft on WhatsApp or social channels:</p>
                     <div class="socmed-grid">
-                        <a id="waBottomLink" href="https://wa.me/6281234567890" target="_blank" class="pill-link wa">💬 WhatsApp Chat</a>
-                        <a href="https://instagram.com/lilacraft.studio" target="_blank" class="pill-link">📸 @lilacraft.studio</a>
-                        <a href="https://tiktok.com/@lilacraft.studio" target="_blank" class="pill-link">🎵 @lilacraft.studio</a>
-                        <a href="https://pinterest.com/lilacraftstudio" target="_blank" class="pill-link">📌 @lilacraftstudio</a>
+                        <a id="waBottomLink" href="https://wa.me/6281234567890" target="_blank" class="pill-link wa">WhatsApp Direct</a>
+                        <a href="https://instagram.com/lilacraft.studio" target="_blank" class="pill-link">Instagram: @lilacraft.studio</a>
+                        <a href="https://tiktok.com/@lilacraft.studio" target="_blank" class="pill-link">TikTok: @lilacraft.studio</a>
+                        <a href="https://pinterest.com/lilacraftstudio" target="_blank" class="pill-link">Pinterest: @lilacraftstudio</a>
                     </div>
                 </div>
             </div>
@@ -715,15 +750,15 @@
     </main>
 
     <footer>
-        <p>© 2026 Lila Craft • Handmade Crochet & Amigurumi with 🪻 & 🧶</p>
+        <p>&copy; 2026 Lila Craft &bull; Handcrafted Crochet &amp; Amigurumi</p>
     </footer>
 
     <script>
-        // Replace this number with Lila Craft's real WhatsApp number (country code + number, no + or spaces)
+        // Replace with Lila Craft's actual WhatsApp number (country code + number, no + or spaces)
         const WHATSAPP_NUMBER = "6281234567890";
 
         function updateWhatsAppLinks(customMessage) {
-            const encoded = encodeURIComponent(customMessage || "Hello Lila Craft! I would like to ask about a crochet/amigurumi order.");
+            const encoded = encodeURIComponent(customMessage || "Hello Lila Craft, I would like to inquire about a crochet or amigurumi order.");
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
             document.getElementById("waTopLink").href = url;
             document.getElementById("waBottomLink").href = url;
@@ -756,13 +791,13 @@
             const notes = document.getElementById("orderNotes").value.trim();
 
             const summary = [
-                "Hello Lila Craft! I'd like to place an order:",
-                `• Name: ${name}`,
-                `• Contact: ${contact}`,
-                `• Item Type: ${itemType}`,
-                `• Preferred Reply: ${channel}`,
-                `• Colors / Vibe: ${colors}`,
-                `• Details: ${notes}`
+                "Hello Lila Craft, I would like to submit an order inquiry:",
+                `- Name: ${name}`,
+                `- Contact: ${contact}`,
+                `- Category: ${itemType}`,
+                `- Preferred Reply: ${channel}`,
+                `- Palette & Yarn: ${colors}`,
+                `- Details: ${notes}`
             ].join("\n");
 
             document.getElementById("orderSummaryText").textContent = summary;
@@ -774,7 +809,7 @@
             const text = document.getElementById("orderSummaryText").textContent;
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
-                    alert("📋 Order details copied! You can paste them into WhatsApp or your favorite socmed DM.");
+                    alert("Order summary copied to clipboard.");
                 });
             }
         }
