@@ -3,96 +3,448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eid Gift Catalogue 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Millie &amp; Co. — Felt Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="dynamicGoogleFonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@600;700&family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ivory: #FAF7F0;
-      --champagne: #E5D5BC;
-      --french-blue: #7B9BB8;
-      --gold: #C29B48;
-      --navy: #1E2E4A;
+      --bg: #FFF9EE;
+      --bg-image: none;
+      --surface: #FFFFFF;
+      --ivory: #FFFEF9;
+      --gold: #D9B98A;
+      --champagne: #F5EAD8;
+      --cream: #F5EAD8;
+      --cream-soft: #FFFEF9;
+      --ink: #7A5C3D;
+      --ink-warm: #8B6F4E;
+      --muted: #A88A62;
+      --border: #E8D9C0;
+      --gold-border: #D9B98A;
+      --navy: #1E3557;
+      --french-blue: #DCE8F5;
+      --french-blue-deep: #7B9EC4;
+      --sage: #6E8F52;
+      --star: #F2AE14;
+      --shadow: 0 10px 28px rgba(30, 53, 87, 0.07);
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --font-display: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Quicksand', sans-serif;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--ivory);
-      color: var(--navy);
-      font-family: 'Montserrat', sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 40px 16px;
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .catalogue-wrapper {
-      max-width: 900px;
-      width: 100%;
-      background-color: var(--ivory);
-      border: 2px solid var(--gold);
-      padding: 48px 36px 56px;
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Scallop & Stitches Frame */
+    .scallop-stitch-frame {
       position: relative;
-      box-shadow: 0 10px 30px rgba(30, 46, 74, 0.06);
+      background: var(--surface);
+      border: 1.5px solid var(--french-blue-deep);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      overflow: visible;
     }
 
-    /* Outer subtle inner border */
-    .catalogue-wrapper::before {
+    .scallop-stitch-frame::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(194, 155, 72, 0.45);
+      inset: 5px;
+      border: 1.5px dashed rgba(30, 53, 87, 0.3);
+      border-radius: calc(var(--radius-card) - 5px);
       pointer-events: none;
+      z-index: 2;
     }
 
-    /* Header */
-    .catalogue-header {
-      text-align: center;
-      margin-bottom: 44px;
-    }
-
-    .catalogue-header h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      line-height: 1.1;
+    .scallop-stitch-frame::after {
+      content: "✿ ✿ ✿";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--french-blue);
       color: var(--navy);
-      text-transform: uppercase;
+      border: 1px solid var(--french-blue-deep);
+      border-radius: var(--radius-pill);
+      padding: 1px 9px;
+      font-size: 8.5px;
+      letter-spacing: 2px;
+      line-height: 1.25;
+      white-space: nowrap;
+      z-index: 3;
     }
 
-    .year-divider {
+    /* Sembunyikan scallop di card yang sudah punya .best-tag agar tidak bertabrakan */
+    .card.best.scallop-stitch-frame::after {
+      display: none;
+    }
+
+    /* Top Decorative Bars */
+    .floral-top {
+      background: linear-gradient(90deg, rgba(220, 232, 245, 0.55), rgba(255, 249, 238, 0.95), rgba(220, 232, 245, 0.55));
+      text-align: center;
+      padding: 6px 10px;
+      font-size: 12px;
+      letter-spacing: 5px;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--french-blue);
+    }
+
+    .top-bar {
+      position: relative;
+      background: linear-gradient(90deg, var(--french-blue), var(--cream), var(--french-blue));
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 38px;
+      border-bottom: 1px dashed rgba(30, 53, 87, 0.25);
     }
 
-    .year-divider span {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 700;
+    .cur-top {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .cur-top button {
+      border: 1px solid var(--french-blue-deep);
+      background: var(--surface);
       color: var(--navy);
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    .year-divider .line {
-      width: 60px;
-      height: 1px;
-      background-color: var(--gold);
+    .cur-top button:hover {
+      border-color: var(--navy);
+      background: var(--french-blue);
     }
 
-    /* Photo Grid */
-    .catalogue-grid {
+    .cur-top button.active {
+      background: var(--navy);
+      color: #FFFDF9;
+      border-color: var(--navy);
+    }
+
+    /* Banner */
+    .banner {
+      width: 100%;
+      height: 230px;
+      background: url('https://i.ibb.co.com/JFGVF3SR/Header.png') center / cover no-repeat;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30, 53, 87, 0.14) 20%, rgba(22, 39, 66, 0.74) 100%);
+    }
+
+    .banner-text {
+      position: relative;
+      z-index: 2;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 18px 16px;
+      max-width: 720px;
+    }
+
+    .banner-text h2,
+    #bannerTitle {
+      font-family: 'Quicksand', sans-serif;
+      font-style: normal;
+      font-weight: 800;
+      font-size: clamp(1rem, 2.6vw, 1.5rem);
+      line-height: 1.6;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      text-wrap: balance;
+      color: #f1e3d1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .banner-text p,
+    #bannerSub {
+      font-family: 'Quicksand', sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+      line-height: 1.7;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+      text-wrap: balance;
+      color: #c9d3dd;
+      max-width: 560px;
+      margin: 10px auto 0;
+    }
+
+    /* Hero Header + Animated Mini Sparkles */
+    .hero {
+      background:
+        radial-gradient(circle at 18% 24%, rgba(220, 232, 245, 0.7), transparent 48%),
+        radial-gradient(circle at 82% 72%, rgba(245, 234, 216, 0.8), transparent 52%),
+        rgba(255, 249, 238, 0.94);
+      text-align: center;
+      padding: 28px 16px 30px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 210px;
+      border-bottom: 1.5px dashed rgba(30, 53, 87, 0.25);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .mini-sparkle {
+      position: absolute;
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.25;
+      animation: sparkleTwinkle 2.8s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .mini-sparkle.s1 { top: 18%; left: 12%; color: var(--navy); font-size: 12px; animation-delay: 0s; }
+    .mini-sparkle.s2 { top: 22%; right: 14%; color: var(--french-blue-deep); font-size: 14px; animation-delay: 0.45s; }
+    .mini-sparkle.s3 { bottom: 20%; left: 16%; color: var(--gold-border); font-size: 13px; animation-delay: 0.9s; }
+    .mini-sparkle.s4 { top: 44%; left: 7%; color: var(--french-blue-deep); font-size: 11px; animation-delay: 1.35s; }
+    .mini-sparkle.s5 { bottom: 24%; right: 12%; color: var(--navy); font-size: 13px; animation-delay: 1.8s; }
+    .mini-sparkle.s6 { top: 14%; left: 48%; color: var(--gold-border); font-size: 11px; animation-delay: 2.2s; }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.75) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(18deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mini-sparkle {
+        animation: none;
+        opacity: 0.75;
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 46px;
+      letter-spacing: 1px;
+      line-height: 1.08;
+      color: var(--navy);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.92), 0 4px 14px rgba(123, 158, 196, 0.35);
+      cursor: pointer;
+    }
+
+    .hero-desc {
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--navy);
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      margin-top: 8px;
+      max-width: 92vw;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(220, 232, 245, 0.85);
+      border: 1px solid var(--french-blue-deep);
+      color: var(--navy);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-top: 12px;
+      box-shadow: 0 4px 12px rgba(30, 53, 87, 0.08);
+    }
+
+    /* Date & Visitor Bar */
+    .date-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--french-blue-deep);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--navy);
+      margin: 12px auto 0;
+      max-width: 560px;
+      width: calc(100% - 28px);
+      box-shadow: var(--shadow);
+    }
+
+    .date-bar small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Sticky Navigation */
+    .nav-btns {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 12px;
+      margin-top: 10px;
+      background: rgba(255, 249, 238, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px dashed var(--french-blue-deep);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      scrollbar-width: none;
+    }
+
+    .nav-btns::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btns button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border: 1.5px solid var(--french-blue-deep);
+      background: var(--surface);
+      color: var(--navy);
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btns button:hover {
+      border-color: var(--navy);
+      background: var(--french-blue);
+    }
+
+    .nav-btns button.active {
+      background: var(--navy);
+      color: #FFFDF9;
+      border-color: var(--navy);
+    }
+
+    /* Lace Dividers */
+    .lace,
+    .lace-flip {
+      width: 100%;
+      height: 24px;
+      background: url('https://i.ibb.co.com/n8t3rVtK/laces-line3-cut.png') repeat-x center / auto 24px;
+      margin: 6px 0;
+    }
+
+    .lace-flip {
+      transform: rotate(180deg);
+    }
+
+    /* Pages & Container: hanya halaman aktif yang tampil */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .container {
+      padding: 14px 16px 24px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: var(--navy);
+      margin: 8px 0 0;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 1.8px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    /* Samples Gallery */
+    .gallery {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 36px 28px;
-      margin-bottom: 56px;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin: 18px 8px 12px;
     }
 
     /* Decorative Photo Frame */
@@ -101,6 +453,7 @@
       padding: 10px;
       border: 1.5px solid var(--navy);
       background-color: var(--ivory);
+      box-shadow: var(--shadow);
     }
 
     /* Outer gold corner frame accent */
@@ -174,149 +527,1909 @@
       line-height: 1.4;
     }
 
-    /* Contact Footer */
-    .catalogue-footer {
-      text-align: center;
-      padding-top: 24px;
-      border-top: 1px solid var(--gold);
-      margin-bottom: 24px;
+    /* Pricelist Cards */
+    .card {
+      padding: 18px 18px 16px;
+      margin-bottom: 22px;
     }
 
-    .footer-heading {
-      font-size: 0.85rem;
+    .card.best {
+      border: 2px solid var(--navy);
+      background: linear-gradient(180deg, #FFFDF9 0%, rgba(220, 232, 245, 0.26) 100%);
+      position: relative;
+      margin-top: 14px;
+    }
+
+    .best-tag {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #FFFDF9;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(30, 53, 87, 0.22);
+      z-index: 4;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(30, 53, 87, 0.22);
+      gap: 12px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--navy);
+    }
+
+    .name small {
+      display: block;
       font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 10px;
+      color: var(--ink-warm);
+      font-size: 12px;
+      margin-top: 1px;
     }
 
-    .contact-details {
-      font-size: 0.82rem;
+    .price {
+      font-weight: 700;
+      font-size: 16px;
+      text-align: right;
       color: var(--navy);
-      line-height: 1.8;
+      white-space: nowrap;
     }
 
-    .contact-details a {
+    .price small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--sage);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .info {
+      background: var(--cream);
+      border: 1.5px dashed var(--french-blue-deep);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--navy);
+      margin-top: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Mockup Page */
+    .mockup-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .mockup-preview-card {
+      padding: 20px 16px 16px;
+      text-align: center;
+    }
+
+    .mockup-stage {
+      background: radial-gradient(circle at top, #FFFDF9 0%, var(--french-blue) 125%);
+      border: 1.5px dashed rgba(30, 53, 87, 0.35);
+      border-radius: 14px;
+      padding: 22px 12px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mockup-frames-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .shadowbox-unit {
+      border-style: solid;
+      border-radius: 10px;
+      padding: 7px;
+      background: #FFFDF9;
+      box-shadow: 0 10px 22px rgba(30, 53, 87, 0.16), inset 0 0 0 1px rgba(123, 158, 196, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .shadowbox-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      border: 1.5px dashed rgba(30, 53, 87, 0.45);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(123, 158, 196, 0.2) 0px,
+          rgba(123, 158, 196, 0.2) 12px,
+          rgba(255, 249, 238, 0.94) 12px,
+          rgba(255, 249, 238, 0.94) 24px
+        );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .shadowbox-inner img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .shadowbox-label {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .shadowbox-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink-warm);
+      margin-top: 2px;
+    }
+
+    .mockup-caption-bar {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .mockup-caption-bar small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .control-group {
+      margin-bottom: 14px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .pill-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-opt {
+      border: 1.5px solid var(--french-blue-deep);
+      background: var(--bg);
+      color: var(--navy);
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-opt.active,
+    .pill-opt:hover {
+      background: var(--navy);
+      color: #FFFDF9;
+      border-color: var(--navy);
+    }
+
+    .mockup-select,
+    .mockup-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--french-blue-deep);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .postal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .postal-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--french-blue);
+      color: var(--navy);
+      border: 1px solid var(--french-blue-deep);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .custom-color-row {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .custom-color-row.show {
+      display: flex;
+    }
+
+    .custom-color-row input[type="color"] {
+      width: 44px;
+      height: 36px;
+      border: 1px solid var(--french-blue-deep);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .shipping-box {
+      background: linear-gradient(180deg, var(--french-blue) 0%, var(--cream) 100%);
+      border: 1.5px dashed var(--navy);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    .shipping-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      font-weight: 700;
+    }
+
+    .shipping-line.total {
+      border-top: 1px dashed rgba(30, 53, 87, 0.35);
+      margin-top: 6px;
+      padding-top: 8px;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .shipping-note {
+      font-size: 11px;
+      color: var(--ink-warm);
+      font-weight: 600;
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    /* Testimonials */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .testi-card {
+      padding: 18px 16px 16px;
+      text-align: left;
+    }
+
+    .testi-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px dashed rgba(30, 53, 87, 0.35);
+    }
+
+    .testi-card .stars {
+      color: var(--star);
+      font-size: 16px;
+      letter-spacing: 1px;
+      margin: 10px 0 4px;
+    }
+
+    .testi-card b {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .testi-card p {
+      font-size: 13px;
+      color: var(--ink-warm);
+    }
+
+    .testi-form {
+      background: var(--cream);
+      border: 1.5px dashed var(--french-blue-deep);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      margin-top: 22px;
+      text-align: left;
+      box-shadow: var(--shadow);
+    }
+
+    .testi-form b {
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .testi-form small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .testi-form input,
+    .testi-form textarea,
+    .testi-form select {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0;
+      border: 1px solid var(--french-blue-deep);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .testi-form button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      background: var(--navy);
+      color: #FFFDF9;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    /* Order & Socials */
+    .btn {
+      display: block;
+      background: var(--navy);
+      color: #FFFDF9;
+      text-align: center;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 14px auto 10px;
+      max-width: 420px;
+      box-shadow: 0 8px 20px rgba(30, 53, 87, 0.22);
+      border: none;
+      cursor: pointer;
+    }
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 14px 0 8px;
+    }
+
+    .socials a {
+      background: var(--surface);
+      border: 1.5px solid var(--french-blue-deep);
       color: var(--navy);
       text-decoration: none;
-      border-bottom: 1px dotted var(--french-blue);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
     }
 
-    .contact-details a:hover {
-      color: var(--gold);
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 18px 16px 28px;
+      line-height: 1.75;
     }
 
-    .preorder-note {
-      margin-top: 6px;
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--french-blue);
-      font-weight: 600;
+    /* Admin Panel Modal */
+    #adminPanel {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 56, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      padding: 14px;
+      overflow: auto;
     }
 
-    /* Responsive for mobile */
-    @media (max-width: 640px) {
-      .catalogue-wrapper {
-        padding: 36px 20px 44px;
+    .admin-box {
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 22px;
+      padding: 20px;
+      max-width: 560px;
+      margin: 12px auto;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .admin-box h3 {
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .admin-close-x {
+      border: 1px solid var(--french-blue-deep);
+      background: var(--french-blue);
+      color: var(--navy);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--french-blue-deep);
+    }
+
+    .admin-tab-btn {
+      border: 1px solid var(--french-blue-deep);
+      background: var(--bg);
+      color: var(--navy);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--navy);
+      color: #FFFDF9;
+      border-color: var(--navy);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .admin-box label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+
+    .admin-box input,
+    .admin-box textarea,
+    .admin-box select {
+      width: 100%;
+      padding: 9px 12px;
+      margin: 4px 0 2px;
+      border: 1px solid var(--french-blue-deep);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .rekap-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .rekap-stat {
+      background: var(--french-blue);
+      border: 1px solid var(--french-blue-deep);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .rekap-stat small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--ink-warm);
+      font-weight: 700;
+    }
+
+    .rekap-stat strong {
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .rekap-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .rekap-item {
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .rekap-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .rekap-item-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .rekap-inline-form {
+      background: var(--cream);
+      border: 1px dashed var(--french-blue-deep);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .admin-mini-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .admin-mini-btns button {
+      flex: 1;
+      min-width: 120px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--french-blue-deep);
+    }
+
+    .admin-box .main-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Desktop / Tablet Enhancements */
+    @media (min-width: 768px) {
+      .floral-top {
+        padding: 5px 12px;
+        font-size: 12px;
       }
-      .catalogue-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
+
+      .top-bar {
+        padding: 6px 16px;
+      }
+
+      .cur-top {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .banner {
+        height: 320px;
+      }
+
+      .banner-text h2 {
+        font-size: 52px;
+      }
+
+      .hero {
+        height: 280px;
+        min-height: 280px;
+        padding: 20px 24px;
+      }
+
+      .hero h1 {
+        font-size: 62px;
+      }
+
+      .hero-desc {
+        font-size: 13px;
+        letter-spacing: 2.6px;
+      }
+
+      .date-bar {
+        margin: 10px auto 0;
+        padding: 9px 20px;
+      }
+
+      .nav-btns {
+        justify-content: center;
+        padding: 10px 16px;
+      }
+
+      .lace,
+      .lace-flip {
+        margin: 4px 0;
+      }
+
+      .container {
+        max-width: 1080px;
+        padding: 14px 24px 24px;
+      }
+
+      .section-title {
+        font-size: 44px;
+        margin-top: 6px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .postal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .two-col,
+      .mockup-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .testi-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="floral-top" id="floralTop">✦ * ✦ * ✦ * ✦ * ✦ * ✦ * ✦</div>
 
-  <main class="catalogue-wrapper">
-    <!-- Header -->
-    <header class="catalogue-header">
-      <h1>Eid Gift<br>Catalogue</h1>
-      <div class="year-divider">
-        <div class="line"></div>
-        <span>2027</span>
-        <div class="line"></div>
+  <div class="top-bar">
+    <span id="topBarText">✦ YOUR WORLD, BUT TINY! ✦</span>
+    <span class="cur-top" role="group" aria-label="Currency selector">
+      <button type="button" onclick="setCur('USD')" id="cur-USD" class="active">USD $</button>
+      <button type="button" onclick="setCur('MYR')" id="cur-MYR">MYR RM</button>
+      <button type="button" onclick="setCur('AED')" id="cur-AED">AED د.إ</button>
+    </span>
+  </div>
+
+  <div class="banner" id="banner">
+    <div class="banner-text">
+      <h2 id="bannerTitle">A Gift that You Will Love</h2>
+      <p id="bannerSub">Unique • Special • Memorable • Handmade Felt</p>
+    </div>
+  </div>
+
+  <header class="hero" id="heroSection">
+    <div class="hero-sparkles" aria-hidden="true">
+      <span class="mini-sparkle s1">✦</span>
+      <span class="mini-sparkle s2">✧</span>
+      <span class="mini-sparkle s3">✦</span>
+      <span class="mini-sparkle s4">✧</span>
+      <span class="mini-sparkle s5">✦</span>
+      <span class="mini-sparkle s6">✧</span>
+    </div>
+    <h1 id="shopName" title="Tap 5 times to open Admin">Millie &amp; Co.</h1>
+    <div class="hero-desc" id="heroDesc">CUSTOM FELT SHADOWBOX DIORAMA &amp; CALLIGRAPHY</div>
+    <div><span class="badge" id="heroBadge">Handmade With Love • 7–14 Days</span></div>
+  </header>
+
+  <div class="date-bar">
+    <span id="todayDate">Sel, 22 Des 2026</span>
+    <small>👀 <span id="visitCount">0</span> <span id="visitLabel">visits today • Thank you for visiting! 💙</span></small>
+  </div>
+
+  <nav class="nav-btns" aria-label="Primary sections">
+    <button type="button" onclick="showPage('home')" id="btn-home" class="active">🏠 Home</button>
+    <button type="button" onclick="showPage('pricelist')" id="btn-pricelist">💰 Pricelist</button>
+    <button type="button" onclick="showPage('mockup')" id="btn-mockup">🖼️ Mockup</button>
+    <button type="button" onclick="showPage('testimoni')" id="btn-testimoni">⭐ Testimonial</button>
+    <button type="button" onclick="showPage('order')" id="btn-order">💌 Order</button>
+  </nav>
+
+  <div class="lace" aria-hidden="true"></div>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <div class="container">
+      <div class="section-title" id="galleryTitle">Our Samples</div>
+      <p class="subtitle" id="gallerySub">🌼 THE SKY SINGING FOR HER BEAUTY 🌼</p>
+      <div class="gallery">
+        <div class="photo-frame">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="img1" src="https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg" alt="Sample 1" />
+          </div>
+          <div class="caption-box">
+            <div class="caption-title" id="lbl1">Mini Kaaba</div>
+            <div class="caption-desc">Handmade felt shadowbox diorama</div>
+          </div>
+        </div>
+
+        <div class="photo-frame">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="img2" src="https://i.ibb.co.com/0yN2FYML/1798216681957.jpg" alt="Sample 2" />
+          </div>
+          <div class="caption-box">
+            <div class="caption-title" id="lbl2">Mini Triptych</div>
+            <div class="caption-desc">Coordinated 3-piece wooden frame set</div>
+          </div>
+        </div>
+
+        <div class="photo-frame">
+          <span class="diamond top"></span>
+          <span class="diamond bottom"></span>
+          <span class="diamond left"></span>
+          <span class="diamond right"></span>
+          <div class="photo-box">
+            <img id="img3" src="https://i.ibb.co.com/VYxzfKxD/1798217084782.jpg" alt="Sample 3" />
+          </div>
+          <div class="caption-box">
+            <div class="caption-title" id="lbl3">Mini Allah</div>
+            <div class="caption-desc">Custom calligraphy &amp; delicate felt details</div>
+          </div>
+        </div>
       </div>
-    </header>
+    </div>
+  </div>
 
-    <!-- 2x2 Photo Frame Grid -->
-    <section class="catalogue-grid">
-      <!-- Item 1 -->
-      <article class="photo-frame">
-        <span class="diamond top"></span>
-        <span class="diamond bottom"></span>
-        <span class="diamond left"></span>
-        <span class="diamond right"></span>
-        <div class="photo-box">
-          <img src="https://placehold.co/600x600/E5D5BC/1E2E4A?text=Gift+Photo+1" alt="The Royal Eid Hamper">
+  <!-- PRICELIST PAGE -->
+  <div id="page-pricelist" class="page">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-title" id="singleTitle">Single Frame</div>
+          <p class="subtitle" id="singleSub">— FOR YOUR PRAYER ROOM —</p>
+          <div class="card scallop-stitch-frame">
+            <div class="row">
+              <div class="name">Mini<small>15 x 15 cm</small></div>
+              <div class="price"><span class="p" data-usd="35">USD 35</span><small>+ Shipping</small></div>
+            </div>
+            <div class="row">
+              <div class="name">Small<small>20 x 20 cm</small></div>
+              <div class="price"><span class="p" data-usd="55">USD 55</span><small>+ Shipping</small></div>
+            </div>
+            <div class="row">
+              <div class="name">Medium<small>20 x 30 cm</small></div>
+              <div class="price"><span class="p" data-usd="105">USD 105</span><small>✨ FREE SHIPPING</small></div>
+            </div>
+            <div class="row">
+              <div class="name">Large<small>30 x 40 cm</small></div>
+              <div class="price"><span class="p" data-usd="151">USD 151</span><small>✨ FREE SHIPPING</small></div>
+            </div>
+          </div>
         </div>
-        <div class="caption-box">
-          <h2 class="caption-title">The Royal Eid Hamper</h2>
-          <p class="caption-desc">Premium Dates, Honey, Tea & Gift Box • $125</p>
-        </div>
-      </article>
 
-      <!-- Item 2 -->
-      <article class="photo-frame">
-        <span class="diamond top"></span>
-        <span class="diamond bottom"></span>
-        <span class="diamond left"></span>
-        <span class="diamond right"></span>
-        <div class="photo-box">
-          <img src="https://placehold.co/600x600/E5D5BC/1E2E4A?text=Gift+Photo+2" alt="Deluxe Sweets Box">
+        <div>
+          <div class="section-title" id="setTitle">Set of 3pcs</div>
+          <p class="subtitle" id="setSub">— BEST SELLER FOR EID —</p>
+          <div class="card best scallop-stitch-frame">
+            <div class="best-tag" id="bestTag">✦ BEST SELLER FOR EID ✦</div>
+            <div class="row">
+              <div class="name">Set Mini<small>15 x 15 cm x 3</small></div>
+              <div class="price"><span class="p" data-usd="95">USD 95</span><small>+ Shipping</small></div>
+            </div>
+            <div class="row">
+              <div class="name">Set Small<small>20 x 20 cm x 3</small></div>
+              <div class="price"><span class="p" data-usd="149">USD 149</span><small>+ Shipping</small></div>
+            </div>
+            <div class="row">
+              <div class="name">Set Medium<small>20 x 30 cm x 3</small></div>
+              <div class="price"><span class="p" data-usd="245">USD 245</span><small>✨ FREE SHIPPING</small></div>
+            </div>
+            <div class="row">
+              <div class="name">Set Large<small>30 x 40 cm x 3</small></div>
+              <div class="price"><span class="p" data-usd="354">USD 354</span><small>✨ FREE SHIPPING</small></div>
+            </div>
+          </div>
         </div>
-        <div class="caption-box">
-          <h2 class="caption-title">Deluxe Sweets Box</h2>
-          <p class="caption-desc">Artisanal Baklava, Ma'amoul & Pastries • $85</p>
-        </div>
-      </article>
-
-      <!-- Item 3 -->
-      <article class="photo-frame">
-        <span class="diamond top"></span>
-        <span class="diamond bottom"></span>
-        <span class="diamond left"></span>
-        <span class="diamond right"></span>
-        <div class="photo-box">
-          <img src="https://placehold.co/600x600/E5D5BC/1E2E4A?text=Gift+Photo+3" alt="Traditional Tea Set">
-        </div>
-        <div class="caption-box">
-          <h2 class="caption-title">Traditional Tea Set</h2>
-          <p class="caption-desc">Ornate Ceramic Teapot, Cups & Plates • $95</p>
-        </div>
-      </article>
-
-      <!-- Item 4 -->
-      <article class="photo-frame">
-        <span class="diamond top"></span>
-        <span class="diamond bottom"></span>
-        <span class="diamond left"></span>
-        <span class="diamond right"></span>
-        <div class="photo-box">
-          <img src="https://placehold.co/600x600/E5D5BC/1E2E4A?text=Gift+Photo+4" alt="Blessings Treats Hamper">
-        </div>
-        <div class="caption-box">
-          <h2 class="caption-title">Blessings Treats Hamper</h2>
-          <p class="caption-desc">Dates, Dried Fruits, Nuts & Brass Lantern • $65</p>
-        </div>
-      </article>
-    </section>
-
-    <!-- Contact Information -->
-    <footer class="catalogue-footer">
-      <div class="footer-heading">For Orders & Inquiries &mdash; Contact Us</div>
-      <div class="contact-details">
-        +1 (234) 567-8900 &nbsp;|&nbsp;
-        <a href="mailto:orders@eidgift2027.com">orders@eidgift2027.com</a> &nbsp;|&nbsp;
-        <a href="https://www.eidgift2027.com" target="_blank">www.eidgift2027.com</a>
       </div>
-      <div class="preorder-note">
-        Pre-order by March 15, 2027 &bull; Delivery March 25–29, 2027
-      </div>
-    </footer>
-  </main>
 
+      <div class="info" id="infoBox">
+        🐰<br />
+        <b>🎁 Includes a Luxury Gift Box</b><br />
+        Custom Name &amp; Colors Available<br />
+        <i>Your own tiny world, inside a wooden shadowbox frame.</i><br />
+        <span style="font-size:11px">Personal &amp; Custom, A Storybook Treat 🌼</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCKUP PAGE -->
+  <div id="page-mockup" class="page">
+    <div class="container">
+      <div class="section-title" id="mockupTitle">Shadowbox Mockup</div>
+      <p class="subtitle" id="mockupSub">— PREVIEW FRAME SIZE, COLOR &amp; POSTAL SHIPPING FROM JAKARTA —</p>
+
+      <div class="mockup-layout">
+        <div class="mockup-preview-card scallop-stitch-frame">
+          <div class="mockup-stage">
+            <div class="mockup-frames-row" id="mockupFramesRow"></div>
+          </div>
+          <div class="mockup-caption-bar">
+            <span id="mockupSummaryText">Single Frame • Small (20 x 20 cm) • Natural Wood</span>
+            <small id="mockupDetailText">Handmade felt doll, lace &amp; ribbon preview • Ships from Jakarta, Indonesia</small>
+          </div>
+        </div>
+
+        <div class="card scallop-stitch-frame">
+          <div class="control-group">
+            <span class="control-label">1. Package Mode</span>
+            <div class="pill-options" id="modeOptions">
+              <button type="button" class="pill-opt active" data-mode="single" onclick="setMockupMode('single')">Single Frame</button>
+              <button type="button" class="pill-opt" data-mode="set3" onclick="setMockupMode('set3')">Set of 3pcs</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Frame Size</span>
+            <div class="pill-options" id="sizeOptions">
+              <button type="button" class="pill-opt" data-size="mini" onclick="setMockupSize('mini')">Mini (15×15)</button>
+              <button type="button" class="pill-opt active" data-size="small" onclick="setMockupSize('small')">Small (20×20)</button>
+              <button type="button" class="pill-opt" data-size="medium" onclick="setMockupSize('medium')">Medium (20×30)</button>
+              <button type="button" class="pill-opt" data-size="large" onclick="setMockupSize('large')">Large (30×40)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">3. Frame Color</span>
+            <div class="pill-options" id="colorOptions">
+              <button type="button" class="pill-opt" data-color="black" onclick="setMockupColor('black')">Black</button>
+              <button type="button" class="pill-opt" data-color="white" onclick="setMockupColor('white')">White</button>
+              <button type="button" class="pill-opt active" data-color="wood" onclick="setMockupColor('wood')">Natural Wood</button>
+              <button type="button" class="pill-opt" data-color="custom" onclick="setMockupColor('custom')">Custom</button>
+            </div>
+            <div class="custom-color-row" id="customColorRow">
+              <input type="color" id="customHexInput" value="#7B9EC4" aria-label="Pick custom frame color" onchange="updateMockup()" />
+              <input type="text" id="customColorNote" class="mockup-input" placeholder="Custom color note (e.g., French Blue / Navy)" oninput="updateMockup()" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">4. Shipping Destination &amp; Postal Code (From Jakarta, Indonesia)</span>
+            <div class="postal-grid">
+              <select id="shippingRegion" class="mockup-select" onchange="updateMockup()">
+                <option value="malaysia" selected>Malaysia (All States &amp; Cities)</option>
+                <option value="international">International / Worldwide</option>
+              </select>
+              <input
+                type="text"
+                id="postalCodeInput"
+                class="mockup-input"
+                placeholder="Postal / ZIP code (e.g. 50450 or 12345)"
+                maxlength="14"
+                oninput="updateMockup()"
+              />
+            </div>
+            <div class="postal-badge" id="postalZoneBadge">Zone: Malaysia • Enter postcode for city/state match</div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="mockupCustomerName">5. Customer Name (Optional for Order Recap)</label>
+            <input type="text" id="mockupCustomerName" class="mockup-input" placeholder="Your name for order recap" />
+          </div>
+
+          <div class="shipping-box">
+            <div class="shipping-line">
+              <span>Frame Price</span>
+              <span id="mockFramePrice">USD 55</span>
+            </div>
+            <div class="shipping-line">
+              <span>Est. Shipping (<span id="mockDestLabel">Malaysia</span>)</span>
+              <span id="mockShipPrice">USD 12</span>
+            </div>
+            <div class="shipping-line total">
+              <span>Estimated Total</span>
+              <span id="mockTotalPrice">USD 67</span>
+            </div>
+            <div class="shipping-note" id="shippingNote">
+              Estimated from Jakarta, Indonesia by postal code (includes protective packaging). Medium &amp; Large qualify for free shipping promo.
+            </div>
+          </div>
+
+          <button type="button" class="btn" style="max-width:100%;" onclick="orderMockupWA()">
+            Send Mockup Specs to WhatsApp 💌
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL PAGE -->
+  <div id="page-testimoni" class="page">
+    <div class="container">
+      <div class="section-title" id="testiTitle">Testimonials</div>
+      <p class="subtitle" id="testiSub">— WHAT THEY SAY ABOUT MILLIE &amp; CO. —</p>
+
+      <div class="testi-grid" id="testiGrid">
+        <div class="testi-card scallop-stitch-frame">
+          <img id="tImg1" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Aisyah review photo" />
+          <div class="stars">★★★★★</div>
+          <b>Aisyah • Malaysia 🇲🇾</b>
+          <p>MasyaAllah cantik banget! Kotaknya mewah, feltnya rapi! Buat hadiah Eid ke mama, mama nangis! 🥹💙</p>
+        </div>
+        <div class="testi-card scallop-stitch-frame">
+          <img id="tImg2" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Fatima review photo" />
+          <div class="stars">★★★★★</div>
+          <b>Fatima • UAE 🇦🇪</b>
+          <p>Quality is amazing! The Ka'bah detail is so tiny &amp; perfect. Shipping fast to Dubai!</p>
+        </div>
+        <div class="testi-card scallop-stitch-frame">
+          <img id="tImg3" src="https://i.ibb.co.com/9H257CpS/MILLIE.png" alt="Sarah review photo" />
+          <div class="stars">★★★★★</div>
+          <b>Sarah • Indonesia 🇮🇩</b>
+          <p>Udah order 2x! Selalu puas! Adminnya ramah banget, custom nama bisa!</p>
+        </div>
+      </div>
+
+      <div class="testi-form">
+        <b>⭐ Share your testimonial!</b>
+        <small>Fill this in, it will automatically become a testimonial card!</small>
+        <input id="t-name" placeholder="Your Name + Country" />
+        <input id="t-img" placeholder="Your Photo Link (imgbb)" />
+        <select id="t-star">
+          <option value="★★★★★">★★★★★ (5 Stars)</option>
+          <option value="★★★★☆">★★★★☆ (4 Stars)</option>
+          <option value="★★★☆☆">★★★☆☆ (3 Stars)</option>
+          <option value="★★☆☆☆">★★☆☆☆ (2 Stars)</option>
+          <option value="★☆☆☆☆">★☆☆☆☆ (1 Stars)</option>
+        </select>
+        <textarea id="t-text" rows="2" placeholder="Tell us about your experience..."></textarea>
+        <button type="button" onclick="addTesti()">Send Testimonial 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER PAGE -->
+  <div id="page-order" class="page">
+    <div class="container">
+      <div class="section-title" id="orderTitle">Order</div>
+      <p class="subtitle" id="orderSub">— LET'S MAKE YOURS —</p>
+      <a class="btn" id="waBtn" href="https://wa.me/6281234567890?text=Hi%20Millie!%20I%20want%20to%20order%20for%20EID" onclick="recordOrder('Direct Order Page', 'General / Eid Order', 35)">Order via WhatsApp 💌</a>
+      <div class="socials">
+        <a id="socIg" href="https://instagram.com/millieandco.id" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+        <a id="socThreads" href="https://threads.com/millieandco.id" target="_blank" rel="noopener noreferrer">🧵 Threads</a>
+        <a id="socTiktok" href="https://tiktok.com/@millieandco.id" target="_blank" rel="noopener noreferrer">🎵 TikTok</a>
+        <a id="socX" href="https://x.com/millieandco_id" target="_blank" rel="noopener noreferrer">📘 X</a>
+        <a id="socEmail" href="mailto:millieandco.id@gmail.com">✉️ Email</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lace-flip" aria-hidden="true"></div>
+
+  <footer class="footer">
+    <span id="footerText">Millie &amp; Co. • Ships to MY • ID • UAE • Worldwide<br />© 2026 Millie &amp; Co. • Felt Studio</span>
+  </footer>
+
+  <!-- ADMIN PANEL -->
+  <div id="adminPanel">
+    <div class="admin-box">
+      <div class="admin-top">
+        <h3>Admin Panel - Millie &amp; Co. 🔐</h3>
+        <button type="button" class="admin-close-x" onclick="closeAdmin()">✕ Tutup</button>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab-btn active" data-tab="rekap" onclick="switchAdminTab('rekap')">📋 Rekap Order</button>
+        <button type="button" class="admin-tab-btn" data-tab="teks" onclick="switchAdminTab('teks')">✍️ Tulisan</button>
+        <button type="button" class="admin-tab-btn" data-tab="foto" onclick="switchAdminTab('foto')">🖼️ Foto</button>
+        <button type="button" class="admin-tab-btn" data-tab="tampilan" onclick="switchAdminTab('tampilan')">🎨 Font &amp; BG</button>
+        <button type="button" class="admin-tab-btn" data-tab="kontak" onclick="switchAdminTab('kontak')">📞 Kontak</button>
+      </div>
+
+      <div id="tab-rekap" class="admin-section active">
+        <div class="rekap-summary">
+          <div class="rekap-stat">
+            <small>TOTAL ORDER TERCATAT</small>
+            <strong id="rekapCount">0 Order</strong>
+          </div>
+          <div class="rekap-stat">
+            <small>ESTIMASI TOTAL NILAI</small>
+            <strong id="rekapTotal">USD 0</strong>
+          </div>
+        </div>
+
+        <div class="rekap-list" id="rekapList"></div>
+
+        <div class="admin-mini-btns">
+          <button type="button" style="background:var(--french-blue);color:var(--navy);border:1px solid var(--french-blue-deep);" onclick="copyOrdersCSV()">📋 Copy CSV</button>
+          <button type="button" style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;" onclick="clearOrders()">🗑️ Hapus Rekap</button>
+        </div>
+
+        <div class="rekap-inline-form">
+          <b style="font-size:12.5px;color:var(--navy);">+ Tambah Manual ke Rekap</b>
+          <label for="m-cust">Nama Customer</label>
+          <input id="m-cust" placeholder="Contoh: Aisyah (KL)" />
+          <label for="m-item">Detail Frame / Warna / Tujuan</label>
+          <input id="m-item" placeholder="Contoh: Set Small • Natural Wood • Malaysia" />
+          <label for="m-usd">Estimasi Nilai (USD)</label>
+          <input id="m-usd" type="number" min="0" step="1" placeholder="Contoh: 149" />
+          <button type="button" class="main-btn" style="background:var(--navy);color:#fff;margin-top:8px;" onclick="addManualOrder()">+ Simpan ke Rekap</button>
+        </div>
+      </div>
+
+      <div id="tab-teks" class="admin-section">
+        <label for="a-topBar">Teks Top Bar</label>
+        <input id="a-topBar" />
+        <label for="a-shopName">Nama Toko (Hero H1)</label>
+        <input id="a-shopName" />
+        <label for="a-heroDesc">Deskripsi Hero</label>
+        <input id="a-heroDesc" />
+        <label for="a-heroBadge">Badge Hero</label>
+        <input id="a-heroBadge" />
+        <label for="a-bannerTitle">Judul Banner</label>
+        <input id="a-bannerTitle" />
+        <label for="a-bannerSub">Sub Banner</label>
+        <input id="a-bannerSub" />
+        <label for="a-galleryTitle">Judul Galeri</label>
+        <input id="a-galleryTitle" />
+        <label for="a-gallerySub">Sub Galeri</label>
+        <input id="a-gallerySub" />
+        <label for="a-lbl1">Label Foto 1</label>
+        <input id="a-lbl1" />
+        <label for="a-lbl2">Label Foto 2</label>
+        <input id="a-lbl2" />
+        <label for="a-lbl3">Label Foto 3</label>
+        <input id="a-lbl3" />
+        <label for="a-infoBox">Teks Kotak Info Pricelist (support HTML/BR)</label>
+        <textarea id="a-infoBox" rows="4"></textarea>
+        <label for="a-footer">Teks Footer (support BR)</label>
+        <textarea id="a-footer" rows="2"></textarea>
+      </div>
+
+      <div id="tab-foto" class="admin-section">
+        <label for="a-banner">Link Foto Banner</label>
+        <input id="a-banner" />
+        <label for="a-img1">Link Foto Sampel 1</label>
+        <input id="a-img1" />
+        <label for="a-img2">Link Foto Sampel 2</label>
+        <input id="a-img2" />
+        <label for="a-img3">Link Foto Sampel 3</label>
+        <input id="a-img3" />
+        <label for="a-tImg1">Link Foto Testimoni 1</label>
+        <input id="a-tImg1" />
+        <label for="a-tImg2">Link Foto Testimoni 2</label>
+        <input id="a-tImg2" />
+        <label for="a-tImg3">Link Foto Testimoni 3</label>
+        <input id="a-tImg3" />
+      </div>
+
+      <div id="tab-tampilan" class="admin-section">
+        <label for="a-fontDisplay">Font Script / Judul Besar</label>
+        <select id="a-fontDisplay">
+          <option value="'Great Vibes', cursive">Great Vibes (Script Klasik)</option>
+          <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Editorial Serif)</option>
+          <option value="'Playfair Display', Georgia, serif">Playfair Display (Romantic Serif)</option>
+        </select>
+
+        <label for="a-fontSerif">Font Nama Toko &amp; Frame</label>
+        <select id="a-fontSerif">
+          <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+          <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+          <option value="'Lora', Georgia, serif">Lora</option>
+        </select>
+
+        <label for="a-fontBody">Font Teks Utama</label>
+        <select id="a-fontBody">
+          <option value="'Quicksand', sans-serif">Quicksand (Soft &amp; Cute)</option>
+          <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Clean Modern)</option>
+          <option value="'Lora', Georgia, serif">Lora (Warm Storybook)</option>
+        </select>
+
+        <label for="a-bgColor">Warna Background Utama</label>
+        <input id="a-bgColor" type="color" style="height:40px;padding:3px;" />
+
+        <label for="a-surfaceColor">Warna Kartu / Box</label>
+        <input id="a-surfaceColor" type="color" style="height:40px;padding:3px;" />
+
+        <label for="a-bgPreset">Preset Pattern / Background Web</label>
+        <select id="a-bgPreset" onchange="syncBgUrlInput()">
+          <option value="none">Polos Warna Background</option>
+          <option value="coquette-stripes">Garis Coquette Biru &amp; Gading</option>
+          <option value="polka-cream">Polkadot Lembut Cream</option>
+          <option value="custom-url">Pakai Link Gambar Custom</option>
+        </select>
+
+        <label for="a-bgImageUrl">Link Gambar Background (Jika pilih Custom)</label>
+        <input id="a-bgImageUrl" placeholder="https://..." />
+      </div>
+
+      <div id="tab-kontak" class="admin-section">
+        <label for="a-wa">Nomor WhatsApp (format internasional, mis. 6281234567890)</label>
+        <input id="a-wa" />
+        <label for="a-waMsg">Pesan Default WhatsApp</label>
+        <textarea id="a-waMsg" rows="2"></textarea>
+        <label for="a-ig">Link Instagram</label>
+        <input id="a-ig" />
+        <label for="a-tiktok">Link TikTok</label>
+        <input id="a-tiktok" />
+        <label for="a-x">Link X</label>
+        <input id="a-x" />
+        <label for="a-email">Email</label>
+        <input id="a-email" />
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="main-btn" style="background:var(--navy);color:#fff" onclick="saveAdmin()">💾 Save Changes</button>
+        <button type="button" class="main-btn" style="background:var(--french-blue);color:var(--navy)" onclick="closeAdmin()">Tutup</button>
+        <button type="button" class="main-btn" style="background:#eee;color:#555" onclick="resetAdmin()">🔄 Reset All</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const defaults = {
+      topBarText: "✦ YOUR WORLD, BUT TINY! ✦",
+      shopName: "Millie & Co.",
+      heroDesc: "CUSTOM FELT SHADOWBOX DIORAMA & CALLIGRAPHY",
+      heroBadge: "Handmade With Love • 7–14 Days",
+      bannerTitle: "A Gift That You Will Love",
+      bannerSub: "unique • Special • Memorable • Handmade Felt",
+      galleryTitle: "Our Samples",
+      gallerySub: "🌼 THE SKY SINGING FOR HER BEAUTY 🌼",
+      lbl1: "Mini Kaaba",
+      lbl2: "Mini Triptych",
+      lbl3: "Mini Allah",
+      infoBox: "🐰<br /><b>🎁 Luxury Gift Box Included</b><br />Custom Name &amp; Color Available<br /><i>A tiny world of yours in shadowbox wooden frame.</i><br /><span style=\"font-size:11px\">Personal &amp; Custom, A Storybook Treat 🌼</span>",
+      banner: "https://i.ibb.co.com/JFGVF3SR/Header.png",
+      img1: "https://i.ibb.co.com/SwsC2hwT/1798216681986.jpg",
+      img2: "https://i.ibb.co.com/0yN2FYML/1798216681957.jpg",
+      img3: "https://i.ibb.co.com/VYxzfKxD/1798217084782.jpg",
+      tImg1: "https://i.ibb.co.com/9H257CpS/MILLIE.png",
+      tImg2: "https://i.ibb.co.com/9H257CpS/MILLIE.png",
+      tImg3: "https://i.ibb.co.com/9H257CpS/MILLIE.png",
+      fontDisplay: "'Great Vibes', cursive",
+      fontSerif: "'Cormorant Garamond', Georgia, serif",
+      fontBody: "'Quicksand', sans-serif",
+      bgColor: "#FFF9EE",
+      surfaceColor: "#FFFFFF",
+      bgPreset: "none",
+      bgImageUrl: "",
+      wa: "6281234567890",
+      ig: "https://instagram.com/millieandco.id",
+      tiktok: "https://tiktok.com/@millieandco.id",
+      x: "https://x.com/millieandco_id",
+      email: "millieandco.id@gmail.com",
+      waMsg: "Hi Millie & Co! I want to order for EID",
+      footer: "Millie & Co. • Ships to MY • ID • UAE • Worldwide<br />© 2026 Millie & Co. • Felt Studio"
+    };
+
+    let data = { ...defaults, ...(JSON.parse(localStorage.getItem("millieDataV3")) || {}) };
+    let orders = JSON.parse(localStorage.getItem("millieOrdersV1")) || [];
+    let curCur = "USD";
+    const rates = { USD: 1, MYR: 4.22, AED: 3.67 };
+
+    const mockupSizes = {
+      mini: { label: "Mini", dims: "15 x 15 cm", singleUSD: 35, set3USD: 95, w: 104, h: 104, baseMY: 10, baseIntl: 18 },
+      small: { label: "Small", dims: "20 x 20 cm", singleUSD: 55, set3USD: 149, w: 124, h: 124, baseMY: 12, baseIntl: 22 },
+      medium: { label: "Medium", dims: "20 x 30 cm", singleUSD: 105, set3USD: 245, w: 120, h: 160, baseMY: 0, baseIntl: 0 },
+      large: { label: "Large", dims: "30 x 40 cm", singleUSD: 151, set3USD: 354, w: 142, h: 178, baseMY: 0, baseIntl: 0 }
+    };
+
+    let mockMode = "single";
+    let mockSize = "small";
+    let mockColor = "wood";
+
+    function fmt(u) {
+      const v = Math.round(Number(u || 0) * rates[curCur]);
+      if (curCur === "MYR") return "RM " + v.toLocaleString();
+      if (curCur === "AED") return "AED " + v.toLocaleString();
+      return "USD " + v;
+    }
+
+    function getBackgroundCSS() {
+      if (data.bgPreset === "coquette-stripes") {
+        return "repeating-linear-gradient(90deg, rgba(123, 158, 196, 0.16) 0px, rgba(123, 158, 196, 0.16) 28px, rgba(255, 249, 238, 0.9) 28px, rgba(255, 249, 238, 0.9) 56px)";
+      }
+      if (data.bgPreset === "polka-cream") {
+        return "radial-gradient(rgba(123, 158, 196, 0.34) 1.5px, transparent 1.5px)";
+      }
+      if (data.bgPreset === "custom-url" && data.bgImageUrl.trim()) {
+        return `url('${data.bgImageUrl.trim()}')`;
+      }
+      return "none";
+    }
+
+    function applyThemeStyles() {
+      const root = document.documentElement;
+      root.style.setProperty("--font-display", data.fontDisplay);
+      root.style.setProperty("--font-serif", data.fontSerif);
+      root.style.setProperty("--font-body", data.fontBody);
+      root.style.setProperty("--bg", data.bgColor);
+      root.style.setProperty("--surface", data.surfaceColor);
+      root.style.setProperty("--bg-image", getBackgroundCSS());
+
+      if (data.bgPreset === "polka-cream") {
+        document.body.style.backgroundSize = "22px 22px";
+      } else if (data.bgPreset === "custom-url") {
+        document.body.style.backgroundSize = "cover";
+      } else {
+        document.body.style.backgroundSize = "auto";
+      }
+    }
+
+    function evaluateShippingByPostal(region, rawPostal, sizeKey, modeKey) {
+      const sz = mockupSizes[sizeKey];
+      const cleaned = (rawPostal || "").trim().toUpperCase();
+
+      if (sz.baseMY === 0 && sz.baseIntl === 0) {
+        return {
+          zoneLabel: cleaned ? `${region === "malaysia" ? "MY" : "INTL"} • Postcode ${cleaned}` : (region === "malaysia" ? "Malaysia (All Cities)" : "International"),
+          shortDest: cleaned ? `${region === "malaysia" ? "MY" : "Intl"} ${cleaned}` : (region === "malaysia" ? "Malaysia" : "International"),
+          shipUSD: 0,
+          isFreePromo: true
+        };
+      }
+
+      if (region === "malaysia") {
+        const digits = cleaned.replace(/\D/g, "");
+        const p2 = digits.slice(0, 2);
+        let stateCity = "Malaysia (All States & Cities)";
+        let surcharge = 0;
+
+        const mapMY = {
+          "01": { name: "Perlis (Kangar / Arau)", add: 2 },
+          "02": { name: "Kedah (Alor Setar / Langkawi)", add: 2 },
+          "05": { name: "Kedah (Alor Setar / Sungai Petani)", add: 2 },
+          "06": { name: "Kedah (Langkawi)", add: 3 },
+          "07": { name: "Kedah (Kulim / Sungai Petani)", add: 2 },
+          "08": { name: "Kedah (Sungai Petani)", add: 2 },
+          "09": { name: "Kedah (Kulim)", add: 2 },
+          "10": { name: "Penang (George Town)", add: 1 },
+          "11": { name: "Penang (Bayan Lepas / Air Itam)", add: 1 },
+          "12": { name: "Penang (Bayan Baru / Balik Pulau)", add: 1 },
+          "13": { name: "Penang (Butterworth / Kepala Batas)", add: 1 },
+          "14": { name: "Penang (Bukit Mertajam / Nibong Tebal)", add: 1 },
+          "15": { name: "Kelantan (Kota Bharu)", add: 2 },
+          "16": { name: "Kelantan (Kota Bharu / Kubang Kerian)", add: 2 },
+          "17": { name: "Kelantan (Pasir Mas / Tanah Merah)", add: 2 },
+          "18": { name: "Kelantan (Kuala Krai / Gua Musang)", add: 3 },
+          "20": { name: "Terengganu (Kuala Terengganu)", add: 2 },
+          "21": { name: "Terengganu (Kuala Terengganu)", add: 2 },
+          "22": { name: "Terengganu (Jerteh / Besut)", add: 2 },
+          "23": { name: "Terengganu (Dungun / Kemaman)", add: 2 },
+          "24": { name: "Terengganu (Kemaman / Chukai)", add: 2 },
+          "25": { name: "Pahang (Kuantan)", add: 1 },
+          "26": { name: "Pahang (Kuantan / Pekan)", add: 1 },
+          "27": { name: "Pahang (Kuala Lipis / Raub)", add: 2 },
+          "28": { name: "Pahang (Temerloh / Bentong)", add: 2 },
+          "30": { name: "Perak (Ipoh)", add: 1 },
+          "31": { name: "Perak (Ipoh / Chemor)", add: 1 },
+          "32": { name: "Perak (Sitiawan / Lumut)", add: 2 },
+          "33": { name: "Perak (Kuala Kangsar / Sungai Siput)", add: 2 },
+          "34": { name: "Perak (Taiping / Parit Buntar)", add: 2 },
+          "35": { name: "Perak (Tapah / Slim River)", add: 2 },
+          "36": { name: "Perak (Teluk Intan)", add: 2 },
+          "39": { name: "Pahang (Cameron Highlands)", add: 2 },
+          "40": { name: "Selangor (Shah Alam)", add: 0 },
+          "41": { name: "Selangor (Klang)", add: 0 },
+          "42": { name: "Selangor (Pelabuhan Klang / Banting)", add: 1 },
+          "43": { name: "Selangor (Kajang / Cheras / Puchong / Sepang)", add: 0 },
+          "44": { name: "Selangor (Kuala Kubu Bharu / Rawang)", add: 1 },
+          "45": { name: "Selangor (Tanjong Karang / Kuala Selangor)", add: 1 },
+          "46": { name: "Selangor (Petaling Jaya)", add: 0 },
+          "47": { name: "Selangor (Subang Jaya / Sungai Buloh)", add: 0 },
+          "48": { name: "Selangor (Rawang / Bukit Beruntung)", add: 1 },
+          "50": { name: "Kuala Lumpur (City Centre / Damansara)", add: 0 },
+          "51": { name: "Kuala Lumpur (Kepong / Jinjang)", add: 0 },
+          "52": { name: "Kuala Lumpur (Kepong / Sentul)", add: 0 },
+          "53": { name: "Kuala Lumpur (Setapak / Wangsa Maju)", add: 0 },
+          "54": { name: "Kuala Lumpur (Keramat / Ampang)", add: 0 },
+          "55": { name: "Kuala Lumpur (Pudu / Cheras)", add: 0 },
+          "56": { name: "Kuala Lumpur (Cheras / Taman Connaught)", add: 0 },
+          "57": { name: "Kuala Lumpur (Sungai Besi / Sri Petaling)", add: 0 },
+          "58": { name: "Kuala Lumpur (Old Klang Road / Kuchai)", add: 0 },
+          "59": { name: "Kuala Lumpur (Bangsar / Bukit Bandaraya)", add: 0 },
+          "60": { name: "Kuala Lumpur (TTDI)", add: 0 },
+          "62": { name: "Putrajaya", add: 0 },
+          "63": { name: "Selangor (Cyberjaya)", add: 0 },
+          "68": { name: "Selangor (Ampang / Batu Caves)", add: 0 },
+          "70": { name: "Negeri Sembilan (Seremban)", add: 1 },
+          "71": { name: "Negeri Sembilan (Port Dickson / Kuala Pilah)", add: 1 },
+          "72": { name: "Negeri Sembilan (Batu Kikir / Jempol)", add: 2 },
+          "73": { name: "Negeri Sembilan (Tampin / Gemas)", add: 2 },
+          "75": { name: "Melaka (Melaka City / Ayer Keroh)", add: 1 },
+          "76": { name: "Melaka (Alor Gajah / Masjid Tanah)", add: 1 },
+          "77": { name: "Melaka (Jasin)", add: 2 },
+          "78": { name: "Melaka (Masjid Tanah)", add: 1 },
+          "79": { name: "Johor (Iskandar Puteri / Gelang Patah)", add: 1 },
+          "80": { name: "Johor (Johor Bahru)", add: 1 },
+          "81": { name: "Johor (Johor Bahru / Skudai / Pasir Gudang)", add: 1 },
+          "82": { name: "Johor (Pontian)", add: 2 },
+          "83": { name: "Johor (Batu Pahat)", add: 2 },
+          "84": { name: "Johor (Muar / Tangkak)", add: 2 },
+          "85": { name: "Johor (Segamat)", add: 2 },
+          "86": { name: "Johor (Kluang)", add: 2 },
+          "87": { name: "Johor (Mersing)", add: 2 },
+          "88": { name: "Sabah (Kota Kinabalu / Penampang)", add: 6 },
+          "89": { name: "Sabah (Kota Kinabalu / Sandakan / Tawau)", add: 7 },
+          "90": { name: "Sabah (Sandakan)", add: 7 },
+          "91": { name: "Sabah (Lahad Datu / Tawau / Semporna)", add: 7 },
+          "93": { name: "Sarawak (Kuching)", add: 6 },
+          "94": { name: "Sarawak (Kota Samarahan)", add: 6 },
+          "95": { name: "Sarawak (Sri Aman)", add: 7 },
+          "96": { name: "Sarawak (Sibu / Sarikei / Mukah)", add: 7 },
+          "97": { name: "Sarawak (Bintulu / Limbang)", add: 7 },
+          "98": { name: "Sarawak (Miri)", add: 7 },
+          "870": { name: "WP Labuan", add: 6 }
+        };
+
+        if (digits.startsWith("870") && mapMY["870"]) {
+          stateCity = mapMY["870"].name;
+          surcharge = mapMY["870"].add;
+        } else if (p2 && mapMY[p2]) {
+          stateCity = mapMY[p2].name;
+          surcharge = mapMY[p2].add;
+        } else if (digits.length > 0) {
+          stateCity = `Malaysia Postcode ${digits}`;
+          surcharge = 2;
+        }
+
+        let shipUSD = sz.baseMY + surcharge;
+        if (modeKey === "set3") shipUSD = Math.round(shipUSD * 1.6);
+
+        return {
+          zoneLabel: `${stateCity}${cleaned ? ` (${cleaned})` : ""}`,
+          shortDest: cleaned ? `MY ${cleaned}` : "Malaysia",
+          shipUSD,
+          isFreePromo: false
+        };
+      }
+
+      let intlZone = "Worldwide Air Courier";
+      let intlAdd = 0;
+
+      if (!cleaned) {
+        intlZone = "International • Enter Postal / ZIP Code";
+        intlAdd = 0;
+      } else if (/^0[1-8]\d{4}$/.test(cleaned) || /^7\d{5}$/.test(cleaned)) {
+        intlZone = `Singapore / ASEAN Hub (ZIP ${cleaned})`;
+        intlAdd = -3;
+      } else if (/^(AE|DU|SH|AJ|UQ|RK|FU|\d{5,6})/i.test(cleaned) && /DUBAI|ABU|SHARJAH|UAE|00000|^\d{5}$/.test(cleaned)) {
+        intlZone = `GCC / UAE Express Hub (${cleaned})`;
+        intlAdd = 2;
+      } else if (/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(cleaned)) {
+        intlZone = `United Kingdom Air Zone (Postcode ${cleaned})`;
+        intlAdd = 5;
+      } else if (/^\d{5}(-\d{4})?$/.test(cleaned)) {
+        intlZone = `US / North America ZIP Zone (${cleaned})`;
+        intlAdd = 6;
+      } else if (/^[A-Z]\d[A-Z]\s*\d[A-Z]\d$/i.test(cleaned)) {
+        intlZone = `Canada Postal Zone (${cleaned})`;
+        intlAdd = 6;
+      } else if (/^\d{4}$/.test(cleaned)) {
+        intlZone = `Australia / NZ / EU Postal Zone (${cleaned})`;
+        intlAdd = 5;
+      } else {
+        intlZone = `International Air Zone (${cleaned})`;
+        intlAdd = 4;
+      }
+
+      let shipUSD = Math.max(10, sz.baseIntl + intlAdd);
+      if (modeKey === "set3") shipUSD = Math.round(shipUSD * 1.6);
+
+      return {
+        zoneLabel: intlZone,
+        shortDest: cleaned ? `Intl ${cleaned}` : "International",
+        shipUSD,
+        isFreePromo: false
+      };
+    }
+
+    function recordOrder(source, summary, totalUSD) {
+      const custInput = document.getElementById("mockupCustomerName");
+      const customer = (custInput && custInput.value.trim()) ? custInput.value.trim() : "Guest Customer";
+      const entry = {
+        id: "ORD-" + Date.now().toString().slice(-5),
+        time: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        source,
+        customer,
+        summary,
+        totalUSD: Number(totalUSD || 0)
+      };
+      orders.unshift(entry);
+      localStorage.setItem("millieOrdersV1", JSON.stringify(orders));
+      renderOrderRecap();
+    }
+
+    function addManualOrder() {
+      const cust = (document.getElementById("m-cust").value || "").trim() || "Manual Customer";
+      const item = (document.getElementById("m-item").value || "").trim() || "Custom Shadowbox";
+      const usd = parseFloat(document.getElementById("m-usd").value || "0") || 0;
+      orders.unshift({
+        id: "ORD-" + Date.now().toString().slice(-5),
+        time: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        source: "Admin Manual",
+        customer: cust,
+        summary: item,
+        totalUSD: usd
+      });
+      localStorage.setItem("millieOrdersV1", JSON.stringify(orders));
+      document.getElementById("m-cust").value = "";
+      document.getElementById("m-item").value = "";
+      document.getElementById("m-usd").value = "";
+      renderOrderRecap();
+    }
+
+    function clearOrders() {
+      if (!confirm("Hapus semua rekap order?")) return;
+      orders = [];
+      localStorage.setItem("millieOrdersV1", JSON.stringify(orders));
+      renderOrderRecap();
+    }
+
+    function copyOrdersCSV() {
+      if (orders.length === 0) {
+        alert("Belum ada data rekap order.");
+        return;
+      }
+      const header = ["ID", "Waktu", "Sumber", "Customer", "Detail", "Total_USD"].join(",");
+      const rows = orders.map((o) =>
+        [o.id, o.time, o.source, o.customer, o.summary, o.totalUSD]
+          .map((val) => `"${String(val).replace(/"/g, '""')}"`)
+          .join(",")
+      );
+      const csv = [header, ...rows].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(csv).then(() => alert("Rekap order (CSV) berhasil disalin!"));
+      } else {
+        prompt("Salin CSV berikut:", csv);
+      }
+    }
+
+    function renderOrderRecap() {
+      const countEl = document.getElementById("rekapCount");
+      const totalEl = document.getElementById("rekapTotal");
+      const listEl = document.getElementById("rekapList");
+      if (!countEl || !totalEl || !listEl) return;
+
+      const sumUSD = orders.reduce((acc, o) => acc + (Number(o.totalUSD) || 0), 0);
+      countEl.textContent = `${orders.length} Order`;
+      totalEl.textContent = fmt(sumUSD);
+
+      if (orders.length === 0) {
+        listEl.innerHTML = `<div class="rekap-item"><div class="rekap-item-meta">Belum ada order tercatat. Klik tombol Order di halaman Mockup atau Order untuk mencatat otomatis.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = orders.map((o) => `
+        <div class="rekap-item">
+          <div class="rekap-item-top">
+            <span>${o.id} • ${o.customer}</span>
+            <span>${fmt(o.totalUSD)}</span>
+          </div>
+          <div class="rekap-item-meta">${o.summary} (${o.source}) • ${o.time}</div>
+        </div>
+      `).join("");
+    }
+
+    function getFrameBorderStyle() {
+      if (mockColor === "black") return { color: "#1E293B", name: "Black" };
+      if (mockColor === "white") return { color: "#F4F2EE", name: "White" };
+      if (mockColor === "wood") return { color: "#C59B6D", name: "Natural Wood" };
+      const hex = document.getElementById("customHexInput").value || "#7B9EC4";
+      const note = document.getElementById("customColorNote").value.trim();
+      return { color: hex, name: note ? `Custom (${note})` : `Custom (${hex.toUpperCase()})` };
+    }
+
+    function setMockupMode(mode) {
+      mockMode = mode;
+      document.querySelectorAll("#modeOptions .pill-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      updateMockup();
+    }
+
+    function setMockupSize(size) {
+      mockSize = size;
+      document.querySelectorAll("#sizeOptions .pill-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.size === size);
+      });
+      updateMockup();
+    }
+
+    function setMockupColor(color) {
+      mockColor = color;
+      document.querySelectorAll("#colorOptions .pill-opt").forEach((b) => {
+        b.classList.toggle("active", b.dataset.color === color);
+      });
+      document.getElementById("customColorRow").classList.toggle("show", color === "custom");
+      updateMockup();
+    }
+
+    function updateMockup() {
+      const sz = mockupSizes[mockSize];
+      const frame = getFrameBorderStyle();
+      const region = document.getElementById("shippingRegion").value;
+      const postal = document.getElementById("postalCodeInput").value;
+      const shipInfo = evaluateShippingByPostal(region, postal, mockSize, mockMode);
+
+      const count = mockMode === "set3" ? 3 : 1;
+      const framePriceUSD = mockMode === "set3" ? sz.set3USD : sz.singleUSD;
+
+      const scale = mockMode === "set3" ? 0.68 : 1;
+      const boxW = Math.round(sz.w * scale);
+      const boxH = Math.round(sz.h * scale);
+      const sampleImgs = [data.img1, data.img2, data.img3];
+      const sampleTitles = [data.lbl1, data.lbl2, data.lbl3];
+
+      const framesRow = document.getElementById("mockupFramesRow");
+      framesRow.innerHTML = Array.from({ length: count }).map((_, idx) => `
+        <div class="shadowbox-unit" style="width:${boxW}px;height:${boxH}px;border-color:${frame.color};border-width:${mockMode === "set3" ? "6px" : "8px"};">
+          <div class="shadowbox-inner">
+            <img src="${sampleImgs[idx % sampleImgs.length]}" alt="${sampleTitles[idx % sampleTitles.length]} preview" />
+            <div class="shadowbox-label">${count === 3 ? sampleTitles[idx] : sz.label}</div>
+            <div class="shadowbox-sub">${sz.dims}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const modeLabel = mockMode === "set3" ? "Set of 3pcs" : "Single Frame";
+      document.getElementById("mockupSummaryText").textContent =
+        `${modeLabel} • ${sz.label} (${sz.dims}${count === 3 ? " × 3" : ""}) • ${frame.name}`;
+
+      document.getElementById("postalZoneBadge").textContent = `Zone: ${shipInfo.zoneLabel}`;
+      document.getElementById("mockFramePrice").textContent = fmt(framePriceUSD);
+      document.getElementById("mockDestLabel").textContent = shipInfo.shortDest;
+      document.getElementById("mockShipPrice").textContent = shipInfo.shipUSD === 0 ? "FREE ✨" : fmt(shipInfo.shipUSD);
+      document.getElementById("mockTotalPrice").textContent = fmt(framePriceUSD + shipInfo.shipUSD);
+
+      document.getElementById("shippingNote").textContent = shipInfo.isFreePromo
+        ? "Estimated from Jakarta, Indonesia — qualifies for Free Shipping on Medium & Large sizes!"
+        : `Estimated air shipping from Jakarta, Indonesia (${shipInfo.zoneLabel}). Final tracking & customs details confirmed upon order.`;
+    }
+
+    function orderMockupWA() {
+      const sz = mockupSizes[mockSize];
+      const frame = getFrameBorderStyle();
+      const region = document.getElementById("shippingRegion").value;
+      const postal = document.getElementById("postalCodeInput").value.trim();
+      const shipInfo = evaluateShippingByPostal(region, postal, mockSize, mockMode);
+      const modeText = mockMode === "set3" ? "Set of 3pcs" : "Single Frame";
+      const framePriceUSD = mockMode === "set3" ? sz.set3USD : sz.singleUSD;
+
+      const summary = `${modeText} • ${sz.label} (${sz.dims}) • ${frame.name} • JKT→${shipInfo.zoneLabel}`;
+      recordOrder("Mockup Page", summary, framePriceUSD + shipInfo.shipUSD);
+
+      const custName = (document.getElementById("mockupCustomerName").value || "").trim();
+      const msg = [
+        "Hi Millie & Co! I'd like to order with this mockup:",
+        custName ? `• Name: ${custName}` : null,
+        `• Package: ${modeText}`,
+        `• Size: ${sz.label} (${sz.dims})`,
+        `• Frame Color: ${frame.name}`,
+        `• Destination / Postcode: ${shipInfo.zoneLabel}`,
+        `• Est. Shipping (from Jakarta): ${shipInfo.shipUSD === 0 ? "FREE" : fmt(shipInfo.shipUSD)}`,
+        `• Est. Total: ${fmt(framePriceUSD + shipInfo.shipUSD)}`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${data.wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const now = new Date();
+    document.getElementById("todayDate").textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+    const todayKey = "visit-" + now.toDateString();
+    const vv = parseInt(localStorage.getItem(todayKey) || "0", 10) + 1;
+    localStorage.setItem(todayKey, vv);
+    document.getElementById("visitCount").textContent = vv;
+
+    function addTesti() {
+      const nameEl = document.getElementById("t-name");
+      const imgEl = document.getElementById("t-img");
+      const starEl = document.getElementById("t-star");
+      const textEl = document.getElementById("t-text");
+
+      const n = nameEl.value.trim() || "Customer";
+      const img = imgEl.value.trim() || data.tImg1;
+      const star = starEl.value;
+      const txt = textEl.value.trim() || "Cantik banget!";
+
+      const d = document.createElement("div");
+      d.className = "testi-card scallop-stitch-frame";
+
+      const photo = document.createElement("img");
+      photo.src = img;
+      photo.alt = `${n} review photo`;
+
+      const starsDiv = document.createElement("div");
+      starsDiv.className = "stars";
+      starsDiv.textContent = star;
+
+      const authorB = document.createElement("b");
+      authorB.textContent = n;
+
+      const bodyP = document.createElement("p");
+      bodyP.textContent = txt;
+
+      d.append(photo, starsDiv, authorB, bodyP);
+      document.getElementById("testiGrid").prepend(d);
+
+      nameEl.value = "";
+      imgEl.value = "";
+      textEl.value = "";
+      alert("Makasih testimoninya! ✨");
+    }
+
+    function showPage(p) {
+      document.querySelectorAll(".page").forEach((e) => e.classList.remove("active"));
+      document.querySelectorAll(".nav-btns button").forEach((e) => e.classList.remove("active"));
+      const pg = document.getElementById("page-" + p);
+      const bt = document.getElementById("btn-" + p);
+      if (pg) pg.classList.add("active");
+      if (bt) bt.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".admin-section").forEach((s) => s.classList.toggle("active", s.id === "tab-" + tab));
+    }
+
+    function syncBgUrlInput() {
+      const preset = document.getElementById("a-bgPreset").value;
+      document.getElementById("a-bgImageUrl").disabled = preset !== "custom-url";
+    }
+
+    function render() {
+      applyThemeStyles();
+      document.getElementById("topBarText").textContent = data.topBarText;
+      document.getElementById("shopName").textContent = data.shopName;
+      document.getElementById("heroDesc").textContent = data.heroDesc;
+      document.getElementById("heroBadge").textContent = data.heroBadge;
+      document.getElementById("banner").style.backgroundImage = `url('${data.banner}')`;
+      document.getElementById("img1").src = data.img1;
+      document.getElementById("img2").src = data.img2;
+      document.getElementById("img3").src = data.img3;
+      document.getElementById("lbl1").textContent = data.lbl1;
+      document.getElementById("lbl2").textContent = data.lbl2;
+      document.getElementById("lbl3").textContent = data.lbl3;
+      document.getElementById("tImg1").src = data.tImg1;
+      document.getElementById("tImg2").src = data.tImg2;
+      document.getElementById("tImg3").src = data.tImg3;
+      document.getElementById("infoBox").innerHTML = data.infoBox;
+      document.getElementById("waBtn").href = `https://wa.me/${data.wa}?text=${encodeURIComponent(data.waMsg)}`;
+      document.getElementById("socIg").href = data.ig;
+      document.getElementById("socTiktok").href = data.tiktok;
+      document.getElementById("socX").href = data.x;
+      document.getElementById("socEmail").href = `mailto:${data.email}`;
+      document.getElementById("footerText").innerHTML = data.footer;
+      document.querySelectorAll(".p").forEach((el) => {
+        el.textContent = fmt(+el.getAttribute("data-usd"));
+      });
+      document.getElementById("bannerTitle").textContent = data.bannerTitle;
+      document.getElementById("bannerSub").textContent = data.bannerSub;
+      document.getElementById("galleryTitle").textContent = data.galleryTitle;
+      document.getElementById("gallerySub").textContent = data.gallerySub;
+      updateMockup();
+      renderOrderRecap();
+    }
+
+    function setCur(c) {
+      curCur = c;
+      ["USD", "MYR", "AED"].forEach((x) => {
+        const el = document.getElementById("cur-" + x);
+        if (el) el.classList.remove("active");
+      });
+      const el2 = document.getElementById("cur-" + c);
+      if (el2) el2.classList.add("active");
+      render();
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminPanel").style.display = "none";
+    }
+
+    function openAdmin() {
+      const pw = prompt("Masukkan password admin:");
+      if (pw !== "millie123") {
+        alert("Password salah!");
+        return;
+      }
+      document.getElementById("a-topBar").value = data.topBarText;
+      document.getElementById("a-shopName").value = data.shopName;
+      document.getElementById("a-heroDesc").value = data.heroDesc;
+      document.getElementById("a-heroBadge").value = data.heroBadge;
+      document.getElementById("a-bannerTitle").value = data.bannerTitle;
+      document.getElementById("a-bannerSub").value = data.bannerSub;
+      document.getElementById("a-galleryTitle").value = data.galleryTitle;
+      document.getElementById("a-gallerySub").value = data.gallerySub;
+      document.getElementById("a-lbl1").value = data.lbl1;
+      document.getElementById("a-lbl2").value = data.lbl2;
+      document.getElementById("a-lbl3").value = data.lbl3;
+      document.getElementById("a-infoBox").value = data.infoBox.replace(/<br\s*\/?>/gi, "\n");
+      document.getElementById("a-banner").value = data.banner;
+      document.getElementById("a-img1").value = data.img1;
+      document.getElementById("a-img2").value = data.img2;
+      document.getElementById("a-img3").value = data.img3;
+      document.getElementById("a-tImg1").value = data.tImg1;
+      document.getElementById("a-tImg2").value = data.tImg2;
+      document.getElementById("a-tImg3").value = data.tImg3;
+      document.getElementById("a-fontDisplay").value = data.fontDisplay;
+      document.getElementById("a-fontSerif").value = data.fontSerif;
+      document.getElementById("a-fontBody").value = data.fontBody;
+      document.getElementById("a-bgColor").value = data.bgColor;
+      document.getElementById("a-surfaceColor").value = data.surfaceColor;
+      document.getElementById("a-bgPreset").value = data.bgPreset;
+      document.getElementById("a-bgImageUrl").value = data.bgImageUrl;
+      syncBgUrlInput();
+      document.getElementById("a-wa").value = data.wa;
+      document.getElementById("a-ig").value = data.ig;
+      document.getElementById("a-tiktok").value = data.tiktok;
+      document.getElementById("a-x").value = data.x;
+      document.getElementById("a-email").value = data.email;
+      document.getElementById("a-waMsg").value = data.waMsg;
+      document.getElementById("a-footer").value = data.footer.replace(/<br\s*\/?>/gi, "\n");
+
+      renderOrderRecap();
+      document.getElementById("adminPanel").style.display = "block";
+    }
+
+    function saveAdmin() {
+      data.topBarText = document.getElementById("a-topBar").value || data.topBarText;
+      data.shopName = document.getElementById("a-shopName").value || data.shopName;
+      data.heroDesc = document.getElementById("a-heroDesc").value || data.heroDesc;
+      data.heroBadge = document.getElementById("a-heroBadge").value || data.heroBadge;
+      data.bannerTitle = document.getElementById("a-bannerTitle").value || data.bannerTitle;
+      data.bannerSub = document.getElementById("a-bannerSub").value || data.bannerSub;
+      data.galleryTitle = document.getElementById("a-galleryTitle").value || data.galleryTitle;
+      data.gallerySub = document.getElementById("a-gallerySub").value || data.gallerySub;
+      data.lbl1 = document.getElementById("a-lbl1").value || data.lbl1;
+      data.lbl2 = document.getElementById("a-lbl2").value || data.lbl2;
+      data.lbl3 = document.getElementById("a-lbl3").value || data.lbl3;
+      data.infoBox = (document.getElementById("a-infoBox").value || data.infoBox).replace(/\n/g, "<br />");
+      data.banner = document.getElementById("a-banner").value || data.banner;
+      data.img1 = document.getElementById("a-img1").value || data.img1;
+      data.img2 = document.getElementById("a-img2").value || data.img2;
+      data.img3 = document.getElementById("a-img3").value || data.img3;
+      data.tImg1 = document.getElementById("a-tImg1").value || data.tImg1;
+      data.tImg2 = document.getElementById("a-tImg2").value || data.tImg2;
+      data.tImg3 = document.getElementById("a-tImg3").value || data.tImg3;
+      data.fontDisplay = document.getElementById("a-fontDisplay").value;
+      data.fontSerif = document.getElementById("a-fontSerif").value;
+      data.fontBody = document.getElementById("a-fontBody").value;
+      data.bgColor = document.getElementById("a-bgColor").value || data.bgColor;
+      data.surfaceColor = document.getElementById("a-surfaceColor").value || data.surfaceColor;
+      data.bgPreset = document.getElementById("a-bgPreset").value;
+      data.bgImageUrl = document.getElementById("a-bgImageUrl").value.trim();
+      data.wa = document.getElementById("a-wa").value || data.wa;
+      data.ig = document.getElementById("a-ig").value || data.ig;
+      data.tiktok = document.getElementById("a-tiktok").value || data.tiktok;
+      data.x = document.getElementById("a-x").value || data.x;
+      data.email = document.getElementById("a-email").value || data.email;
+      data.waMsg = document.getElementById("a-waMsg").value || data.waMsg;
+      data.footer = (document.getElementById("a-footer").value || data.footer).replace(/\n/g, "<br />");
+
+      localStorage.setItem("millieDataV3", JSON.stringify(data));
+      closeAdmin();
+      render();
+      alert("Berhasil disimpan! ✨");
+    }
+
+    function resetAdmin() {
+      if (confirm("Reset semua pengaturan & rekap ke default?")) {
+        localStorage.removeItem("millieDataV3");
+        localStorage.removeItem("millieOrdersV1");
+        location.reload();
+      }
+    }
+
+    let clickCount = 0;
+    let clickTimer = null;
+    document.getElementById("shopName").addEventListener("click", function () {
+      clickCount++;
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(() => {
+        clickCount = 0;
+      }, 2000);
+      if (clickCount >= 5) {
+        clickCount = 0;
+        openAdmin();
+      }
+    });
+
+    if (window.location.search.includes("admin")) {
+      setTimeout(openAdmin, 500);
+    }
+
+    render();
+  </script>
 </body>
 </html>
